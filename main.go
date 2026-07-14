@@ -1,5 +1,7 @@
 package main
 
+import "github.com/sambhavlabs/goose/syscheck"
+
 func main() {
-	// Your code here
+	syscheck.SystemToolsScan("context/system_resources.md")
 }
