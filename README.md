@@ -1,11 +1,10 @@
 # Gosling Harness
-A low memory AI Coding agent for local-running dumb models
+A vibe coding assistant for your favourite tools (Jupiter notebook, SQL, Airbyte, Kafka, dbt, etc)
 
 ## Goals
-1. Work with smallest and dumbest locally running model
-2. Easy to install and extensible as hell
-3. Model independent
-4. Promote spec-driven-development through its harness design
+1. Easy to install and extensible as hell
+2. Model independent
+3. Promote spec-driven-development through its harness design
 
 
 ## Demo
