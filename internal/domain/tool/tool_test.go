@@ -2,6 +2,7 @@ package tool_test
 
 import (
 	"context"
+	"errors"
 	"testing"
 
 	"github.com/sambhavlabs/gosling/internal/domain/tool"
@@ -32,8 +33,8 @@ func TestToolRegistry(t *testing.T) {
 		t.Fatalf("unexpected error registering t2: %v", err)
 	}
 
-	// Duplicate registration should fail
-	if err := registry.Register(t1); err != tool.ErrToolAlreadyExists {
+	// Duplicate registration should fail with ErrToolAlreadyExists
+	if err := registry.Register(t1); !errors.Is(err, tool.ErrToolAlreadyExists) {
 		t.Errorf("expected ErrToolAlreadyExists, got %v", err)
 	}
 

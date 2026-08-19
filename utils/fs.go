@@ -1,14 +1,10 @@
 package utils
 
 import (
-	"os"
-	"path/filepath"
+	"github.com/sambhavlabs/gosling/pkg/fsutil"
 )
 
+// EnsureDir delegates to pkg/fsutil.EnsureParentDir for backwards compatibility.
 func EnsureDir(outPath string) error {
-	dir := filepath.Dir(outPath)
-	if dir == "" || dir == "." {
-		return nil
-	}
-	return os.MkdirAll(dir, 0755)
+	return fsutil.EnsureParentDir(outPath)
 }
