@@ -1,0 +1,101 @@
+{
+    "type": "object",
+    "required": [
+        "cuts"
+    ],
+    "properties": {
+        "cuts": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+                "type": "object",
+                "required": [
+                    "src",
+                    "in_words",
+                    "role"
+                ],
+                "properties": {
+                    "src": {
+                        "type": "string"
+                    },
+                    "in_words": {
+                        "type": "array",
+                        "items": {
+                            "type": "integer",
+                            "minimum": 0
+                        },
+                        "minItems": 2,
+                        "maxItems": 2
+                    },
+                    "role": {
+                        "enum": [
+                            "hook",
+                            "a-roll",
+                            "outro"
+                        ]
+                    },
+                    "chapter": {
+                        "type": "string"
+                    },
+                    "note": {
+                        "type": "string"
+                    }
+                }
+            }
+        },
+        "broll": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": [
+                    "at_word",
+                    "clip",
+                    "dur_s",
+                    "reason"
+                ],
+                "properties": {
+                    "at_word": {
+                        "type": "integer"
+                    },
+                    "clip": {
+                        "type": "string"
+                    },
+                    "dur_s": {
+                        "type": "number",
+                        "minimum": 0.5,
+                        "maximum": 8
+                    },
+                    "reason": {
+                        "type": "string"
+                    }
+                }
+            }
+        },
+        "graphics": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": [
+                    "at_word",
+                    "template",
+                    "params"
+                ],
+                "properties": {
+                    "at_word": {
+                        "type": "integer"
+                    },
+                    "template": {
+                        "enum": [
+                            "lower_third",
+                            "title_card",
+                            "callout"
+                        ]
+                    },
+                    "params": {
+                        "type": "object"
+                    }
+                }
+            }
+        }
+    }
+}
