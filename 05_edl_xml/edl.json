@@ -1,0 +1,385 @@
+{
+ "version": 1,
+ "title": "7 Free GitHub Repos That Upgrade Claude Code Animations",
+ "cuts": [
+  {
+   "src": "A001",
+   "in_word": 0,
+   "out_word": 14,
+   "note": "hook: already strongest claim in first 15s; tighten 1.3s pause after"
+  },
+  {
+   "src": "A001",
+   "in_word": 15,
+   "out_word": 26,
+   "note": "hook before/after setup; tighten 0.7s pause before contrast"
+  },
+  {
+   "src": "A001",
+   "in_word": 27,
+   "out_word": 38,
+   "note": "hook payoff; tighten 1.1s pause after"
+  },
+  {
+   "src": "A001",
+   "in_word": 39,
+   "out_word": 40,
+   "note": "punchy transition beat; tighten 1.6s pause after"
+  },
+  {
+   "src": "A001",
+   "in_word": 41,
+   "out_word": 110,
+   "note": "same prompt test premise; tighten 1.6s pause after"
+  },
+  {
+   "src": "A001",
+   "in_word": 111,
+   "out_word": 116,
+   "note": "core thesis line; tighten 0.9s pause after"
+  },
+  {
+   "src": "A001",
+   "in_word": 117,
+   "out_word": 157,
+   "note": "why repos replace guessing with rules; tighten 0.7s pause after"
+  },
+  {
+   "src": "A001",
+   "in_word": 158,
+   "out_word": 172,
+   "note": "free and open source disclaimer; tighten 1.5s pause after"
+  },
+  {
+   "src": "A001",
+   "in_word": 173,
+   "out_word": 183,
+   "note": "three sentences setup; tighten 0.9s pause after"
+  },
+  {
+   "src": "A001",
+   "in_word": 184,
+   "out_word": 223,
+   "note": "steps 1 and 2; tighten 1.9s pause after"
+  },
+  {
+   "src": "A001",
+   "in_word": 224,
+   "out_word": 240,
+   "note": "step 3; tighten 0.9s pause after"
+  },
+  {
+   "src": "A001",
+   "in_word": 241,
+   "out_word": 255,
+   "note": "desktop Claude Code requirement; tighten 0.8s pause after"
+  },
+  {
+   "src": "A001",
+   "in_word": 256,
+   "out_word": 267,
+   "note": "transition into repos; tighten 1.2s pause after"
+  },
+  {
+   "src": "A001",
+   "in_word": 268,
+   "out_word": 347,
+   "note": "repo 1 Remotion; tighten 1.0s pause after"
+  },
+  {
+   "src": "A001",
+   "in_word": 348,
+   "out_word": 373,
+   "note": "repo 2 Video Shotcraft intro; tighten 0.9s pause after"
+  },
+  {
+   "src": "A001",
+   "in_word": 374,
+   "out_word": 387,
+   "note": "personal workflow example; tighten 0.8s pause after"
+  },
+  {
+   "src": "A001",
+   "in_word": 388,
+   "out_word": 421,
+   "note": "license note and transition to Manim; tighten 1.3s pause after"
+  },
+  {
+   "src": "A001",
+   "in_word": 422,
+   "out_word": 439,
+   "note": "repo 3 Manim intro; tighten 1.2s pause after"
+  },
+  {
+   "src": "A001",
+   "in_word": 440,
+   "out_word": 456,
+   "note": "Manim capabilities; tighten 0.9s pause after"
+  },
+  {
+   "src": "A001",
+   "in_word": 457,
+   "out_word": 466,
+   "note": "Manim install tip; tighten 0.9s pause after"
+  },
+  {
+   "src": "A001",
+   "in_word": 467,
+   "out_word": 472,
+   "note": "repo 4 problem hook; tighten 1.0s pause after"
+  },
+  {
+   "src": "A001",
+   "in_word": 473,
+   "out_word": 487,
+   "note": "audio sync problem; tighten 1.6s pause after"
+  },
+  {
+   "src": "A001",
+   "in_word": 488,
+   "out_word": 534,
+   "note": "repo 4 Librosa; tighten 1.7s pause after"
+  },
+  {
+   "src": "A001",
+   "in_word": 535,
+   "out_word": 559,
+   "note": "repo 5 Pixel FX intro; tighten 1.0s pause after"
+  },
+  {
+   "src": "A001",
+   "in_word": 560,
+   "out_word": 580,
+   "note": "Pixel FX shutdown note; tighten 1.6s pause after"
+  },
+  {
+   "src": "A001",
+   "in_word": 581,
+   "out_word": 619,
+   "note": "repo 6 Blender MCP; cut before stray false start word 620 ('be.')"
+  },
+  {
+   "src": "A001",
+   "in_word": 621,
+   "out_word": 643,
+   "note": "Blender MCP caveat after removing stray word 620; tighten 1.0s pause after"
+  },
+  {
+   "src": "A001",
+   "in_word": 644,
+   "out_word": 675,
+   "note": "hardware caveat and transition to repo 7; tighten 0.9s pause after"
+  },
+  {
+   "src": "A001",
+   "in_word": 676,
+   "out_word": 707,
+   "note": "repo 7 Les Mois Obscurs intro; tighten 1.0s pause after"
+  },
+  {
+   "src": "A001",
+   "in_word": 708,
+   "out_word": 800,
+   "note": "repo 7 styles and license catch; tighten 1.2s pause after"
+  },
+  {
+   "src": "A001",
+   "in_word": 801,
+   "out_word": 805,
+   "note": "system summary punchline part 1; tighten 0.9s pause after"
+  },
+  {
+   "src": "A001",
+   "in_word": 806,
+   "out_word": 809,
+   "note": "system summary punchline part 2; tighten 1.1s pause after"
+  },
+  {
+   "src": "A001",
+   "in_word": 810,
+   "out_word": 820,
+   "note": "stack recap part 1; tighten 1.2s pause after"
+  },
+  {
+   "src": "A001",
+   "in_word": 821,
+   "out_word": 893,
+   "note": "stack recap and takeaway; tighten 1.2s pause after"
+  },
+  {
+   "src": "A001",
+   "in_word": 894,
+   "out_word": 901,
+   "note": "links in description; tighten 0.9s pause after"
+  },
+  {
+   "src": "A001",
+   "in_word": 902,
+   "out_word": 919,
+   "note": "comment CTA; tighten 1.0s pause after"
+  },
+  {
+   "src": "A001",
+   "in_word": 920,
+   "out_word": 939,
+   "note": "next video end-screen CTA; tighten 1.1s pause after"
+  },
+  {
+   "src": "A001",
+   "in_word": 940,
+   "out_word": 944,
+   "note": "outro subscribe CTA"
+  }
+ ],
+ "broll": [],
+ "chapters": [
+  {
+   "src": "A001",
+   "at_word": 0,
+   "title": "The Same Prompt Test"
+  },
+  {
+   "src": "A001",
+   "at_word": 111,
+   "title": "Why Repos Beat Prompts"
+  },
+  {
+   "src": "A001",
+   "at_word": 158,
+   "title": "How to Use Them"
+  },
+  {
+   "src": "A001",
+   "at_word": 268,
+   "title": "1. Remotion"
+  },
+  {
+   "src": "A001",
+   "at_word": 348,
+   "title": "2. Video Shotcraft"
+  },
+  {
+   "src": "A001",
+   "at_word": 422,
+   "title": "3. Manim"
+  },
+  {
+   "src": "A001",
+   "at_word": 467,
+   "title": "4. Librosa"
+  },
+  {
+   "src": "A001",
+   "at_word": 535,
+   "title": "5. Pixel FX"
+  },
+  {
+   "src": "A001",
+   "at_word": 581,
+   "title": "6. Blender MCP"
+  },
+  {
+   "src": "A001",
+   "at_word": 676,
+   "title": "7. Les Mois Obscurs"
+  },
+  {
+   "src": "A001",
+   "at_word": 801,
+   "title": "The Complete System"
+  }
+ ],
+ "graphics": [
+  {
+   "src": "A001",
+   "at_word": 57,
+   "template": "callout",
+   "text": "The Same Prompt Test",
+   "dur_s": 3
+  },
+  {
+   "src": "A001",
+   "at_word": 81,
+   "template": "callout",
+   "text": "7 Free GitHub Repos",
+   "dur_s": 3
+  },
+  {
+   "src": "A001",
+   "at_word": 184,
+   "template": "callout",
+   "text": "1. Install the repo",
+   "dur_s": 3
+  },
+  {
+   "src": "A001",
+   "at_word": 207,
+   "template": "callout",
+   "text": "2. Read README & examples",
+   "dur_s": 3
+  },
+  {
+   "src": "A001",
+   "at_word": 224,
+   "template": "callout",
+   "text": "3. Make a 10s test first",
+   "dur_s": 3
+  },
+  {
+   "src": "A001",
+   "at_word": 276,
+   "template": "lower_third",
+   "text": "Remotion",
+   "dur_s": 3.5
+  },
+  {
+   "src": "A001",
+   "at_word": 348,
+   "template": "lower_third",
+   "text": "Video Shotcraft (Apache 2.0)",
+   "dur_s": 3.5
+  },
+  {
+   "src": "A001",
+   "at_word": 422,
+   "template": "lower_third",
+   "text": "Manim Community",
+   "dur_s": 3.5
+  },
+  {
+   "src": "A001",
+   "at_word": 488,
+   "template": "lower_third",
+   "text": "Librosa",
+   "dur_s": 3.5
+  },
+  {
+   "src": "A001",
+   "at_word": 535,
+   "template": "lower_third",
+   "text": "Pixel FX (244 assets - shut down)",
+   "dur_s": 3.5
+  },
+  {
+   "src": "A001",
+   "at_word": 581,
+   "template": "lower_third",
+   "text": "Blender MCP",
+   "dur_s": 3.5
+  },
+  {
+   "src": "A001",
+   "at_word": 676,
+   "template": "lower_third",
+   "text": "Les Mois Obscurs (99 Film Styles)",
+   "dur_s": 3.5
+  },
+  {
+   "src": "A001",
+   "at_word": 788,
+   "template": "callout",
+   "text": "Non-Commercial License",
+   "dur_s": 3
+  }
+ ]
+}

@@ -20,7 +20,7 @@ Style notes: {STYLE}
 8. Do not invent word indices. Do not paraphrase. If unsure, keep the material.
 
 ## Output
-ONLY one JSON object matching schema/edl.schema.json. No prose, no code fences.
+ONLY one JSON object matching scripts/edl.schema.json. No prose, no code fences.
 
 ## Example (shape only)
 {"version":1,"title":"...","cuts":[{"src":"A001","in_word":132,"out_word":187,"note":"best take"}],

@@ -1,6 +1,6 @@
 """edl.resolved.json -> OTIO + FCP7 XML + FCPXML + CMX3600 EDL  (all pointing at ORIGINAL media)
 
-usage: python tools/build_otio.py project.json edl/edl.resolved.json -o out/ep01
+usage: python scripts/build_otio.py project.json 05_edl_xml/edl.resolved.json -o 05_edl_xml/timeline
 """
 import argparse, json, os, sys
 from fractions import Fraction
@@ -13,7 +13,7 @@ from probe import probe
 
 ap = argparse.ArgumentParser()
 ap.add_argument("project"); ap.add_argument("resolved")
-ap.add_argument("-o", "--out", default="out/timeline")
+ap.add_argument("-o", "--out", default="05_edl_xml/timeline")
 ap.add_argument("--start-tc-hours", type=int, default=1, help="Resolve default is 01:00:00:00")
 a = ap.parse_args()
 

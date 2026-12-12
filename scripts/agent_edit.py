@@ -5,7 +5,7 @@
 
 The agent is untrusted: its output only counts once resolve_edl.py exits 0.
 """
-import argparse, json, os, re, shlex, subprocess, sys
+import argparse, json, os, shlex, subprocess, sys
 
 ap = argparse.ArgumentParser()
 ap.add_argument("project"); ap.add_argument("--style", default="clean, tight, natural pacing")
@@ -15,25 +15,39 @@ a = ap.parse_args()
 
 cmd = shlex.split(os.environ.get("AGENT_CMD", "agy -p {PROMPT}"))
 here = os.path.dirname(os.path.abspath(__file__))
+schema = "schema/edl.schema.json" if os.path.exists("schema/edl.schema.json") else f"{here}/edl.schema.json"
 ctx = subprocess.check_output([sys.executable, f"{here}/make_context.py", a.project], text=True)
 broll = open(a.broll).read() if a.broll else "(none)"
 prompt = (open(f"{here}/../prompts/edit_pass.md").read().replace("{STYLE}", a.style)
           + f"\n\n## B-roll library\n{broll}\n\n## Transcript\n{ctx}\n")
 
 def ask(p):
-    return subprocess.run(cmd, input=p, text=True, capture_output=True, check=True).stdout
+    has_ph = any("{PROMPT}" in arg for arg in cmd)
+    argv = [arg.replace("{PROMPT}", p) for arg in cmd] if has_ph else cmd
+    return subprocess.run(argv, input=None if has_ph else p, text=True, capture_output=True, check=True).stdout
 
 def extract_json(txt):
-    txt = re.sub(r"^```(?:json)?|```$", "", txt.strip(), flags=re.M).strip()
-    return json.loads(txt[txt.index("{"): txt.rindex("}") + 1])
+    dec, objs, i = json.JSONDecoder(), [], 0
+    while (i := txt.find("{", i)) != -1:
+        try:
+            obj, i = dec.raw_decode(txt, i)
+            if isinstance(obj, dict):
+                objs.append(obj)
+        except json.JSONDecodeError:
+            i += 1
+    if not objs:
+        raise ValueError("no JSON object found in reply")
+    return next((o for o in reversed(objs) if "cuts" in o), objs[-1])
 
-os.makedirs("edl", exist_ok=True)
+edl_path, resolved_path = "05_edl_xml/edl.json", "05_edl_xml/edl.resolved.json"
+os.makedirs("05_edl_xml", exist_ok=True)
 reply = ask(prompt)
 for attempt in range(1, a.retries + 2):
     try:
         edl = extract_json(reply)
-        json.dump(edl, open("edl/edl.json", "w"), indent=1)
-        r = subprocess.run([sys.executable, f"{here}/resolve_edl.py", a.project, "edl/edl.json"],
+        json.dump(edl, open(edl_path, "w"), indent=1)
+        r = subprocess.run([sys.executable, f"{here}/resolve_edl.py", a.project, edl_path,
+                            "-o", resolved_path, "--schema", schema],
                            text=True, capture_output=True)
         msg = r.stdout + r.stderr
         if r.returncode == 0:
@@ -43,4 +57,4 @@ for attempt in range(1, a.retries + 2):
     print(f"[attempt {attempt}] rejected:\n{msg}", file=sys.stderr)
     reply = ask(prompt + f"\n\n## Your previous answer\n{reply}\n\n## Validator output - fix ALL of these\n{msg}\n"
                          "Return the full corrected JSON only.")
-sys.exit("agent could not produce a valid EDL; fix edl/edl.json by hand and run resolve_edl.py")
+sys.exit(f"agent could not produce a valid EDL; fix {edl_path} by hand and run resolve_edl.py")

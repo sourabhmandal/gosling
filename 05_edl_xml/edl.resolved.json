@@ -1,0 +1,561 @@
+{
+ "fps": 60,
+ "total_f": 19935,
+ "cuts": [
+  {
+   "idx": 0,
+   "src": "A001",
+   "in_word": 0,
+   "out_word": 14,
+   "src_in_f": 0,
+   "dur_f": 299,
+   "tl_start_f": 0,
+   "note": "hook: already strongest claim in first 15s; tighten 1.3s pause after",
+   "text": "Every animation in this video was made by Claude, but not with just a prompt."
+  },
+  {
+   "idx": 1,
+   "src": "A001",
+   "in_word": 15,
+   "out_word": 26,
+   "src_in_f": 362,
+   "dur_f": 281,
+   "tl_start_f": 299,
+   "note": "hook before/after setup; tighten 0.7s pause before contrast",
+   "text": "Ask it for a cool animation and you get this sloppy result."
+  },
+  {
+   "idx": 2,
+   "src": "A001",
+   "in_word": 27,
+   "out_word": 38,
+   "src_in_f": 676,
+   "dur_f": 261,
+   "tl_start_f": 580,
+   "note": "hook payoff; tighten 1.1s pause after",
+   "text": "Same prompt with the right repo and you get these insane animations."
+  },
+  {
+   "idx": 3,
+   "src": "A001",
+   "in_word": 39,
+   "out_word": 40,
+   "src_in_f": 992,
+   "dur_f": 60,
+   "tl_start_f": 841,
+   "note": "punchy transition beat; tighten 1.6s pause after",
+   "text": "But how?"
+  },
+  {
+   "idx": 4,
+   "src": "A001",
+   "in_word": 41,
+   "out_word": 110,
+   "src_in_f": 1134,
+   "dur_f": 1351,
+   "tl_start_f": 901,
+   "note": "same prompt test premise; tighten 1.6s pause after",
+   "text": "The difference isn't the prompt. It's what Claude knows before you type it. Let's call it the same prompt test. One prompt, run with and without a repo, so you see exactly what each one adds. I ran it on seven free GitHub repos. Some are a game changer. And at the end, I'll show you how I joined them into one system, which is how this video was made."
+  },
+  {
+   "idx": 5,
+   "src": "A001",
+   "in_word": 111,
+   "out_word": 116,
+   "src_in_f": 2572,
+   "dur_f": 127,
+   "tl_start_f": 2252,
+   "note": "core thesis line; tighten 0.9s pause after",
+   "text": "Cool means nothing to a model."
+  },
+  {
+   "idx": 6,
+   "src": "A001",
+   "in_word": 117,
+   "out_word": 157,
+   "src_in_f": 2738,
+   "dur_f": 939,
+   "tl_start_f": 2379,
+   "note": "why repos replace guessing with rules; tighten 0.7s pause after",
+   "text": "It doesn't know your style, your camera, your timing, or your lighting. So it guesses. And the guess is the most average thing it can make. A repo replaces the guess with rules. Real styles, real code, real examples to copy."
+  },
+  {
+   "idx": 7,
+   "src": "A001",
+   "in_word": 158,
+   "out_word": 172,
+   "src_in_f": 3709,
+   "dur_f": 343,
+   "tl_start_f": 3318,
+   "note": "free and open source disclaimer; tighten 1.5s pause after",
+   "text": "But before we start, because everyone asks, yes, the repos are free and open source."
+  },
+  {
+   "idx": 8,
+   "src": "A001",
+   "in_word": 173,
+   "out_word": 183,
+   "src_in_f": 4131,
+   "dur_f": 237,
+   "tl_start_f": 3661,
+   "note": "three sentences setup; tighten 0.9s pause after",
+   "text": "You don't need to understand the code. You need three sentences."
+  },
+  {
+   "idx": 9,
+   "src": "A001",
+   "in_word": 184,
+   "out_word": 223,
+   "src_in_f": 4411,
+   "dur_f": 807,
+   "tl_start_f": 3898,
+   "note": "steps 1 and 2; tighten 1.9s pause after",
+   "text": "First one, install this repo and paste the link. If an install fails, paste the error back and ask Claude to fix it. Second, read its read me and examples before you make anything. That's the step most people skip."
+  },
+  {
+   "idx": 10,
+   "src": "A001",
+   "in_word": 224,
+   "out_word": 240,
+   "src_in_f": 5318,
+   "dur_f": 405,
+   "tl_start_f": 4705,
+   "note": "step 3; tighten 0.9s pause after",
+   "text": "And last one, make a 10 second test first. Short tests are cheap. Long broken videos aren't."
+  },
+  {
+   "idx": 11,
+   "src": "A001",
+   "in_word": 241,
+   "out_word": 255,
+   "src_in_f": 5766,
+   "dur_f": 250,
+   "tl_start_f": 5110,
+   "note": "desktop Claude Code requirement; tighten 0.8s pause after",
+   "text": "And no, this doesn't run on your phone. You need a computer with Claude code."
+  },
+  {
+   "idx": 12,
+   "src": "A001",
+   "in_word": 256,
+   "out_word": 267,
+   "src_in_f": 6050,
+   "dur_f": 228,
+   "tl_start_f": 5360,
+   "note": "transition into repos; tighten 1.2s pause after",
+   "text": "And now finally the repos, starting with the one I'd install first."
+  },
+  {
+   "idx": 13,
+   "src": "A001",
+   "in_word": 268,
+   "out_word": 347,
+   "src_in_f": 6341,
+   "dur_f": 1950,
+   "tl_start_f": 5588,
+   "note": "repo 1 Remotion; tighten 1.0s pause after",
+   "text": "Start with the one everything else sits on. Remotion lets Claude make videos out of code. That matters because code can be changed. Longer, slower, new colors, you just ask. You have complete control over animation, transition, graphics, and effects. My whole studio runs on it. And this video is made using Remotion. You can automate the entire process. For example, AI can generate a script, create a voiceover, and feed everything into Remotion to automatically produce a finished video."
+  },
+  {
+   "idx": 14,
+   "src": "A001",
+   "in_word": 348,
+   "out_word": 373,
+   "src_in_f": 8340,
+   "dur_f": 575,
+   "tl_start_f": 7538,
+   "note": "repo 2 Video Shotcraft intro; tighten 0.9s pause after",
+   "text": "Video Shotcraft is a gallery of ready -made motion graphics, each with its recipe. The trick? You don't describe the animation. You give Claude its name."
+  },
+  {
+   "idx": 15,
+   "src": "A001",
+   "in_word": 374,
+   "out_word": 387,
+   "src_in_f": 8956,
+   "dur_f": 211,
+   "tl_start_f": 8113,
+   "note": "personal workflow example; tighten 0.8s pause after",
+   "text": "I took eight of these and rebuilt them in my own colors and fonts."
+  },
+  {
+   "idx": 16,
+   "src": "A001",
+   "in_word": 388,
+   "out_word": 421,
+   "src_in_f": 9200,
+   "dur_f": 809,
+   "tl_start_f": 8324,
+   "note": "license note and transition to Manim; tighten 1.3s pause after",
+   "text": "That's the move. Borrow the movement, keep your look. This one is Apache 2 .0. They're actually really amazing and easy to use. But what about the clean maths animations you see in explainers?"
+  },
+  {
+   "idx": 17,
+   "src": "A001",
+   "in_word": 422,
+   "out_word": 439,
+   "src_in_f": 10074,
+   "dur_f": 347,
+   "tl_start_f": 9133,
+   "note": "repo 3 Manim intro; tighten 1.2s pause after",
+   "text": "Manum is the library behind three Blue and Brown's maths videos, now kept up by a community version."
+  },
+  {
+   "idx": 18,
+   "src": "A001",
+   "in_word": 440,
+   "out_word": 456,
+   "src_in_f": 10480,
+   "dur_f": 463,
+   "tl_start_f": 9480,
+   "note": "Manim capabilities; tighten 0.9s pause after",
+   "text": "Shapes morph into each other. Equations rebuild themselves. Graphs draw themselves. It's best for anything with numbers."
+  },
+  {
+   "idx": 19,
+   "src": "A001",
+   "in_word": 457,
+   "out_word": 466,
+   "src_in_f": 10982,
+   "dur_f": 176,
+   "tl_start_f": 9943,
+   "note": "Manim install tip; tighten 0.9s pause after",
+   "text": "Just paste the link and ask Claude to install it."
+  },
+  {
+   "idx": 20,
+   "src": "A001",
+   "in_word": 467,
+   "out_word": 472,
+   "src_in_f": 11197,
+   "dur_f": 121,
+   "tl_start_f": 10119,
+   "note": "repo 4 problem hook; tighten 1.0s pause after",
+   "text": "But here's a problem nobody shows."
+  },
+  {
+   "idx": 21,
+   "src": "A001",
+   "in_word": 473,
+   "out_word": 487,
+   "src_in_f": 11369,
+   "dur_f": 323,
+   "tl_start_f": 10240,
+   "note": "audio sync problem; tighten 1.6s pause after",
+   "text": "Claude can't hear. So when you cut to music, the cuts land off the beat."
+  },
+  {
+   "idx": 22,
+   "src": "A001",
+   "in_word": 488,
+   "out_word": 534,
+   "src_in_f": 11774,
+   "dur_f": 1032,
+   "tl_start_f": 10563,
+   "note": "repo 4 Librosa; tighten 1.7s pause after",
+   "text": "Liberosa finds the beats in the song and Claude cuts on them. It's a small change you feel more than see. In short, Liberosa provides the tools needed to transform raw audio into structured, meaningful data that we can analyze, visualize and use in more advanced applications."
+  },
+  {
+   "idx": 23,
+   "src": "A001",
+   "in_word": 535,
+   "out_word": 559,
+   "src_in_f": 12899,
+   "dur_f": 528,
+   "tl_start_f": 11595,
+   "note": "repo 5 Pixel FX intro; tighten 1.0s pause after",
+   "text": "Pixel FX was a repo that gave Claude 244 pixel artifacts. plus a Claude Code skill to make new ones. It was a great repo."
+  },
+  {
+   "idx": 24,
+   "src": "A001",
+   "in_word": 560,
+   "out_word": 580,
+   "src_in_f": 13474,
+   "dur_f": 394,
+   "tl_start_f": 12123,
+   "note": "Pixel FX shutdown note; tighten 1.6s pause after",
+   "text": "But unfortunately, it was shut down while I was making this video. So, well, go to the next one, I guess."
+  },
+  {
+   "idx": 25,
+   "src": "A001",
+   "in_word": 581,
+   "out_word": 619,
+   "src_in_f": 13954,
+   "dur_f": 914,
+   "tl_start_f": 12517,
+   "note": "repo 6 Blender MCP; cut before stray false start word 620 ('be.')",
+   "text": "Blender MCP lets Claude control Blender, the free 3D app with real models and lighting. The results can look insane. Just look at these animations. This is not real life. It's a scene made with Claude using Blender MCP."
+  },
+  {
+   "idx": 26,
+   "src": "A001",
+   "in_word": 621,
+   "out_word": 643,
+   "src_in_f": 14909,
+   "dur_f": 372,
+   "tl_start_f": 13431,
+   "note": "Blender MCP caveat after removing stray word 620; tighten 1.0s pause after",
+   "text": "But maybe watch a few videos on how to use Blender with Claude before you do it. It can get a bit tricky."
+  },
+  {
+   "idx": 27,
+   "src": "A001",
+   "in_word": 644,
+   "out_word": 675,
+   "src_in_f": 15326,
+   "dur_f": 610,
+   "tl_start_f": 13803,
+   "note": "hardware caveat and transition to repo 7; tighten 0.9s pause after",
+   "text": "And it's heavy. If your computer is like mine, try it on one short shot before you build a whole video around it. Which brings me to the repo I'd install first."
+  },
+  {
+   "idx": 28,
+   "src": "A001",
+   "in_word": 676,
+   "out_word": 707,
+   "src_in_f": 15976,
+   "dur_f": 674,
+   "tl_start_f": 14413,
+   "note": "repo 7 Les Mois Obscurs intro; tighten 1.0s pause after",
+   "text": "Les mois opusqueurs is 99 ready -made film styles for Claude code, each with a style prompt and a demo made in code. The main idea behind this project is quite fascinating."
+  },
+  {
+   "idx": 29,
+   "src": "A001",
+   "in_word": 708,
+   "out_word": 800,
+   "src_in_f": 16696,
+   "dur_f": 2083,
+   "tl_start_f": 15087,
+   "note": "repo 7 styles and license catch; tighten 1.2s pause after",
+   "text": "Instead of simply asking an AI to generate a video, you give it a story, choose a visual style, and let the coding agent build the film by writing the necessary code for animations, scenes, transitions, and visual effects. There are so much styles like ink wash, paper cut, tilt shift miniature, Swiss motion graphics, documentary charts. They all just look amazing! You pick a style and Claude follows its rules instead of guessing. One catch, the style prompts are non -commercial license. Read it before you use them on a monetized channel."
+  },
+  {
+   "idx": 30,
+   "src": "A001",
+   "in_word": 801,
+   "out_word": 805,
+   "src_in_f": 18836,
+   "dur_f": 110,
+   "tl_start_f": 17170,
+   "note": "system summary punchline part 1; tighten 0.9s pause after",
+   "text": "One repo is a trick."
+  },
+  {
+   "idx": 31,
+   "src": "A001",
+   "in_word": 806,
+   "out_word": 809,
+   "src_in_f": 18988,
+   "dur_f": 102,
+   "tl_start_f": 17280,
+   "note": "system summary punchline part 2; tighten 1.1s pause after",
+   "text": "Together they're a system."
+  },
+  {
+   "idx": 32,
+   "src": "A001",
+   "in_word": 810,
+   "out_word": 820,
+   "src_in_f": 19146,
+   "dur_f": 250,
+   "tl_start_f": 17382,
+   "note": "stack recap part 1; tighten 1.2s pause after",
+   "text": "A style from lemo opus car. Movement borrowed from shot craft."
+  },
+  {
+   "idx": 33,
+   "src": "A001",
+   "in_word": 821,
+   "out_word": 893,
+   "src_in_f": 19454,
+   "dur_f": 1487,
+   "tl_start_f": 17632,
+   "note": "stack recap and takeaway; tighten 1.2s pause after",
+   "text": "Numbers with manom. Cuts on the beat with librosa. All rendered in remotion. And I keep every result that works. So Claude starts the next video with my rules, not from zero. That's the part the repos can't do for you. They give Claude taste. Your saved rules give it your taste. So don't install all seven tonight. Install one, run the same prompt test, and keep only what made a real difference."
+  },
+  {
+   "idx": 34,
+   "src": "A001",
+   "in_word": 894,
+   "out_word": 901,
+   "src_in_f": 21002,
+   "dur_f": 128,
+   "tl_start_f": 19119,
+   "note": "links in description; tighten 0.9s pause after",
+   "text": "I've put all seven links in the description."
+  },
+  {
+   "idx": 35,
+   "src": "A001",
+   "in_word": 902,
+   "out_word": 919,
+   "src_in_f": 21174,
+   "dur_f": 330,
+   "tl_start_f": 19247,
+   "note": "comment CTA; tighten 1.0s pause after",
+   "text": "Pick one repo, run the test tonight, and tell me in the which one made the biggest difference."
+  },
+  {
+   "idx": 36,
+   "src": "A001",
+   "in_word": 920,
+   "out_word": 939,
+   "src_in_f": 21553,
+   "dur_f": 288,
+   "tl_start_f": 19577,
+   "note": "next video end-screen CTA; tighten 1.1s pause after",
+   "text": "If you liked the video, watch this one where I show how to use AI to make money with clipping."
+  },
+  {
+   "idx": 37,
+   "src": "A001",
+   "in_word": 940,
+   "out_word": 944,
+   "src_in_f": 21896,
+   "dur_f": 70,
+   "tl_start_f": 19865,
+   "note": "outro subscribe CTA",
+   "text": "Subscribe and like for more."
+  }
+ ],
+ "broll": [],
+ "markers": [
+  {
+   "kind": "chapter",
+   "tl_f": 0,
+   "title": "The Same Prompt Test"
+  },
+  {
+   "kind": "chapter",
+   "tl_f": 2255,
+   "title": "Why Repos Beat Prompts"
+  },
+  {
+   "kind": "chapter",
+   "tl_f": 3322,
+   "title": "How to Use Them"
+  },
+  {
+   "kind": "chapter",
+   "tl_f": 5591,
+   "title": "1. Remotion"
+  },
+  {
+   "kind": "chapter",
+   "tl_f": 7542,
+   "title": "2. Video Shotcraft"
+  },
+  {
+   "kind": "chapter",
+   "tl_f": 9137,
+   "title": "3. Manim"
+  },
+  {
+   "kind": "chapter",
+   "tl_f": 10123,
+   "title": "4. Librosa"
+  },
+  {
+   "kind": "chapter",
+   "tl_f": 11598,
+   "title": "5. Pixel FX"
+  },
+  {
+   "kind": "chapter",
+   "tl_f": 12520,
+   "title": "6. Blender MCP"
+  },
+  {
+   "kind": "chapter",
+   "tl_f": 14416,
+   "title": "7. Les Mois Obscurs"
+  },
+  {
+   "kind": "chapter",
+   "tl_f": 17174,
+   "title": "The Complete System"
+  },
+  {
+   "kind": "graphic",
+   "tl_f": 1235,
+   "dur_f": 180,
+   "title": "callout: The Same Prompt Test"
+  },
+  {
+   "kind": "graphic",
+   "tl_f": 1703,
+   "dur_f": 180,
+   "title": "callout: 7 Free GitHub Repos"
+  },
+  {
+   "kind": "graphic",
+   "tl_f": 3902,
+   "dur_f": 180,
+   "title": "callout: 1. Install the repo"
+  },
+  {
+   "kind": "graphic",
+   "tl_f": 4321,
+   "dur_f": 180,
+   "title": "callout: 2. Read README & examples"
+  },
+  {
+   "kind": "graphic",
+   "tl_f": 4709,
+   "dur_f": 180,
+   "title": "callout: 3. Make a 10s test first"
+  },
+  {
+   "kind": "graphic",
+   "tl_f": 5744,
+   "dur_f": 210,
+   "title": "lower_third: Remotion"
+  },
+  {
+   "kind": "graphic",
+   "tl_f": 7542,
+   "dur_f": 210,
+   "title": "lower_third: Video Shotcraft (Apache 2.0)"
+  },
+  {
+   "kind": "graphic",
+   "tl_f": 9137,
+   "dur_f": 210,
+   "title": "lower_third: Manim Community"
+  },
+  {
+   "kind": "graphic",
+   "tl_f": 10567,
+   "dur_f": 210,
+   "title": "lower_third: Librosa"
+  },
+  {
+   "kind": "graphic",
+   "tl_f": 11598,
+   "dur_f": 210,
+   "title": "lower_third: Pixel FX (244 assets - shut down)"
+  },
+  {
+   "kind": "graphic",
+   "tl_f": 12520,
+   "dur_f": 210,
+   "title": "lower_third: Blender MCP"
+  },
+  {
+   "kind": "graphic",
+   "tl_f": 14416,
+   "dur_f": 210,
+   "title": "lower_third: Les Mois Obscurs (99 Film Styles)"
+  },
+  {
+   "kind": "graphic",
+   "tl_f": 16908,
+   "dur_f": 180,
+   "title": "callout: Non-Commercial License"
+  }
+ ],
+ "title": "7 Free GitHub Repos That Upgrade Claude Code Animations"
+}
