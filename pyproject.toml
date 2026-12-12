@@ -9,4 +9,6 @@ dependencies = [
     "faster-whisper>=1.2.1",
     "jsonschema>=4.26.0",
     "opentimelineio>=0.18.1",
+    "opentimelineio-plugins>=0.18.1",
+    "otio-fcpx-xml-adapter>=1.0.0",
 ]

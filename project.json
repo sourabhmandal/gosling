@@ -1,0 +1,12 @@
+{
+    "name": "ep01",
+    "fps": 60,
+    "width": 1920,
+    "height": 1080,
+    "aroll": [
+        "A001"
+    ],
+    "sources": {
+        "A001": "/Users/sourabhmandal/Personal Project/gosling/01_raw/tareno-media.mp4"
+    }
+}
