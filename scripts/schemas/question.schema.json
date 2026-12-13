@@ -1,0 +1,144 @@
+{
+  "$defs": {
+    "QuestionOption": {
+      "additionalProperties": true,
+      "properties": {
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "sets": {
+          "additionalProperties": true,
+          "default": {},
+          "title": "Sets",
+          "type": "object"
+        },
+        "followup": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Followup"
+        }
+      },
+      "required": [
+        "label"
+      ],
+      "title": "QuestionOption",
+      "type": "object"
+    }
+  },
+  "additionalProperties": true,
+  "properties": {
+    "id": {
+      "title": "Id",
+      "type": "string"
+    },
+    "stage": {
+      "title": "Stage",
+      "type": "string"
+    },
+    "text": {
+      "title": "Text",
+      "type": "string"
+    },
+    "type": {
+      "default": "single_select",
+      "enum": [
+        "single_select",
+        "multi_select",
+        "text",
+        "number",
+        "boolean",
+        "list",
+        "map",
+        "check"
+      ],
+      "title": "Type",
+      "type": "string"
+    },
+    "options": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/QuestionOption"
+      },
+      "title": "Options",
+      "type": "array"
+    },
+    "config_path": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Config Path"
+    },
+    "ask_when": {
+      "default": "config_path is null",
+      "title": "Ask When",
+      "type": "string"
+    },
+    "remember_scope": {
+      "default": "project",
+      "enum": [
+        "project",
+        "global",
+        "never"
+      ],
+      "title": "Remember Scope",
+      "type": "string"
+    },
+    "recommended": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Recommended"
+    },
+    "default": {
+      "default": null,
+      "title": "Default"
+    },
+    "blocking": {
+      "default": false,
+      "title": "Blocking",
+      "type": "boolean"
+    },
+    "level": {
+      "default": "normal",
+      "enum": [
+        "minimal",
+        "normal",
+        "thorough"
+      ],
+      "title": "Level",
+      "type": "string"
+    },
+    "help": {
+      "default": "",
+      "title": "Help",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "stage",
+    "text"
+  ],
+  "title": "Question",
+  "type": "object"
+}

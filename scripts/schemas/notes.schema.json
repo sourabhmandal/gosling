@@ -1,0 +1,133 @@
+{
+  "$defs": {
+    "SceneNote": {
+      "additionalProperties": false,
+      "properties": {
+        "scene": {
+          "description": "index into <clip>.scenes.json scenes",
+          "title": "Scene",
+          "type": "integer"
+        },
+        "shot_type": {
+          "enum": [
+            "wide",
+            "medium",
+            "close",
+            "extreme_close",
+            "screen",
+            "insert",
+            "graphic",
+            "other"
+          ],
+          "title": "Shot Type",
+          "type": "string"
+        },
+        "subject": {
+          "title": "Subject",
+          "type": "string"
+        },
+        "description": {
+          "default": "",
+          "title": "Description",
+          "type": "string"
+        },
+        "usability": {
+          "enum": [
+            "good",
+            "ok",
+            "bad"
+          ],
+          "title": "Usability",
+          "type": "string"
+        },
+        "energy": {
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "title": "Energy",
+          "type": "string"
+        },
+        "on_screen_text": {
+          "default": false,
+          "title": "On Screen Text",
+          "type": "boolean"
+        },
+        "screen_state": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "tutorial mode: e.g. 'login screen'",
+          "title": "Screen State"
+        },
+        "sensitive": {
+          "default": false,
+          "description": "possible private/NSFW/avoid-listed content",
+          "title": "Sensitive",
+          "type": "boolean"
+        },
+        "tags": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Tags",
+          "type": "array"
+        },
+        "confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Confidence",
+          "type": "number"
+        }
+      },
+      "required": [
+        "scene",
+        "shot_type",
+        "subject",
+        "usability",
+        "energy",
+        "confidence"
+      ],
+      "title": "SceneNote",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "default": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "clip": {
+      "title": "Clip",
+      "type": "string"
+    },
+    "summary": {
+      "default": "",
+      "title": "Summary",
+      "type": "string"
+    },
+    "scenes": {
+      "items": {
+        "$ref": "#/$defs/SceneNote"
+      },
+      "title": "Scenes",
+      "type": "array"
+    }
+  },
+  "required": [
+    "clip",
+    "scenes"
+  ],
+  "title": "NotesFile",
+  "type": "object"
+}

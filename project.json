@@ -1,12 +1,228 @@
 {
-    "name": "ep01",
-    "fps": 60,
-    "width": 1920,
-    "height": 1080,
-    "aroll": [
-        "A001"
+  "schema_version": 1,
+  "name": "gosling",
+  "brief": {
+    "video_type": null,
+    "goal": null,
+    "platform": null,
+    "audience": null,
+    "target_minutes": null,
+    "target_is_hard_limit": null,
+    "language": null,
+    "speakers": null,
+    "has_script": null,
+    "script_path": null,
+    "tone_refs": []
+  },
+  "output": {
+    "fps": 30,
+    "resolution": [
+      1920,
+      1080
     ],
-    "sources": {
-        "A001": "/Users/sourabhmandal/Personal Project/gosling/01_raw/tareno-media.mp4"
+    "aspect": "16:9",
+    "fps_policy": "ask_if_mixed"
+  },
+  "preferences": {
+    "autonomy": null,
+    "ask_mode": "normal",
+    "remember_answers_globally": "ask",
+    "max_questions_per_stage": 6,
+    "glossary": [],
+    "glossary_asked": false,
+    "style": {
+      "fonts": [
+        "Inter"
+      ],
+      "colors": {
+        "primary": "#FF5A1F",
+        "bg": "#0B0B0F",
+        "text": "#FFFFFF"
+      },
+      "logo": null
     }
+  },
+  "review": {
+    "batch_size": 8,
+    "min_word_conf": 0.6,
+    "take_margin": 0.08,
+    "min_broll_score": 0.25,
+    "auto_accept_above": 0.92,
+    "duration_tolerance_pct": 15
+  },
+  "role_overrides": {},
+  "people": {},
+  "pipeline": {
+    "ingest": {
+      "needs": []
+    },
+    "transcribe": {
+      "needs": [
+        "ingest"
+      ]
+    },
+    "analyze": {
+      "needs": [
+        "ingest"
+      ]
+    },
+    "captions": {
+      "needs": [
+        "transcribe"
+      ]
+    },
+    "broll_index": {
+      "needs": [
+        "ingest"
+      ]
+    },
+    "edit_plan": {
+      "needs": [
+        "captions",
+        "analyze"
+      ],
+      "optional": [
+        "broll_index"
+      ]
+    },
+    "review": {
+      "needs": [
+        "edit_plan"
+      ]
+    },
+    "graphics_plan": {
+      "needs": [
+        "review"
+      ]
+    },
+    "graphics_render": {
+      "needs": [
+        "graphics_plan"
+      ]
+    },
+    "timeline_build": {
+      "needs": [
+        "review"
+      ],
+      "optional": [
+        "graphics_render"
+      ]
+    }
+  },
+  "stages": {
+    "ingest": {
+      "proxy_height": 720,
+      "hwaccel": "videotoolbox",
+      "conform_vfr": "ask",
+      "roles_from_folders": true,
+      "make_proxies": true,
+      "multicam_groups": null,
+      "ignore": [
+        ".DS_Store",
+        "._*",
+        "*.tmp"
+      ]
+    },
+    "transcribe": {
+      "backend": "auto",
+      "model": "large-v3",
+      "word_timestamps": true,
+      "diarize": null,
+      "num_speakers": null,
+      "speaker_from": "diarization",
+      "clip_speakers": {},
+      "speaker_names": {},
+      "hf_token_env": "HF_TOKEN",
+      "probe_minutes": 3,
+      "skip_if_no_speech": true,
+      "language_per_clip": {}
+    },
+    "analyze": {
+      "scene_threshold": 27.0,
+      "borderline_band": 4.0,
+      "silence_db": -35,
+      "min_silence_s": 0.5,
+      "long_silence_s": 3.0,
+      "contact_sheet_cols": 6,
+      "keyframes_per_scene": 1,
+      "describe_shots": true,
+      "avoid": null
+    },
+    "captions": {
+      "max_chars_per_line": 38,
+      "max_lines": 2,
+      "style": null,
+      "fix_names": true
+    },
+    "broll_index": {
+      "enabled": "ask",
+      "model": "clip-ViT-B-32",
+      "folder": "01_raw/b_roll"
+    },
+    "edit_plan": {
+      "profile": null,
+      "overrides": {},
+      "remove_fillers": "ask",
+      "custom_hook": null,
+      "handle_frames": 3,
+      "pick_best_take": true,
+      "script_alignment": "auto",
+      "selected_clips": null,
+      "chunk_words": 1500,
+      "chunk_overlap_words": 150,
+      "tutorial_dead_air": null,
+      "chapter_per_step": null,
+      "music_track": null,
+      "shot_order": null
+    },
+    "graphics": {
+      "templates": [
+        "lower_third",
+        "title_card",
+        "chapter_card",
+        "caption_style_a",
+        "callout"
+      ],
+      "lower_thirds": null,
+      "chapter_cards": null,
+      "alpha_mode": "alpha",
+      "alpha_fallback": "chroma_key",
+      "format": "mov",
+      "render_cmd": [
+        "npx",
+        "--no-install",
+        "hyperframes",
+        "render",
+        "{dir}",
+        "--format",
+        "{format}",
+        "--fps",
+        "{fps}",
+        "--output",
+        "{output}"
+      ],
+      "max_parallel": null
+    },
+    "timeline": {
+      "name": null,
+      "formats": [
+        "otio",
+        "fcpxml"
+      ],
+      "use_originals": true,
+      "start_tc_hours": 1,
+      "tracks": {
+        "a_roll": "V1",
+        "b_roll": "V2",
+        "graphics": "V3"
+      }
+    }
+  },
+  "status": {
+    "_doctor": {
+      "ok": true,
+      "at": "20261213-192405",
+      "apple_silicon": true
+    }
+  }
 }

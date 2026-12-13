@@ -1,0 +1,88 @@
+{
+  "$defs": {
+    "TemplateParam": {
+      "additionalProperties": true,
+      "properties": {
+        "type": {
+          "default": "string",
+          "enum": [
+            "string",
+            "number",
+            "boolean",
+            "color"
+          ],
+          "title": "Type",
+          "type": "string"
+        },
+        "required": {
+          "default": false,
+          "title": "Required",
+          "type": "boolean"
+        },
+        "max_chars": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Chars"
+        },
+        "default": {
+          "default": null,
+          "title": "Default"
+        },
+        "description": {
+          "default": "",
+          "title": "Description",
+          "type": "string"
+        }
+      },
+      "title": "TemplateParam",
+      "type": "object"
+    }
+  },
+  "additionalProperties": true,
+  "properties": {
+    "name": {
+      "title": "Name",
+      "type": "string"
+    },
+    "description": {
+      "default": "",
+      "title": "Description",
+      "type": "string"
+    },
+    "params": {
+      "additionalProperties": {
+        "$ref": "#/$defs/TemplateParam"
+      },
+      "default": {},
+      "title": "Params",
+      "type": "object"
+    },
+    "default_duration_s": {
+      "default": 4.0,
+      "title": "Default Duration S",
+      "type": "number"
+    },
+    "alpha": {
+      "default": true,
+      "title": "Alpha",
+      "type": "boolean"
+    },
+    "entry": {
+      "default": "index.html",
+      "title": "Entry",
+      "type": "string"
+    }
+  },
+  "required": [
+    "name"
+  ],
+  "title": "TemplateManifest",
+  "type": "object"
+}

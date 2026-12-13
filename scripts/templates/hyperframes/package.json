@@ -1,0 +1,9 @@
+{
+  "name": "gosling-hyperframes-templates",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Pinned HyperFrames CLI templates for Gosling video editor graphics-render stage",
+  "dependencies": {
+    "hyperframes": "0.10.41"
+  }
+}

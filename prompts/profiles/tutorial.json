@@ -1,0 +1,28 @@
+{
+  "name": "tutorial",
+  "description": "Screen recording (optionally with webcam). Transcript plus on-screen activity drive the edit.",
+  "primary_driver": "transcript+screen",
+  "pacing": { "avg_shot_s": [6, 15], "jump_cuts_ok": false, "jump_cuts_on_screen": false, "max_shot_s": 60 },
+  "silence": { "policy": "dead_air", "keep_thinking_pause_after_step_s": 0.8, "trim_above_s": 1.5 },
+  "fillers": {
+    "policy": "remove_light",
+    "words": ["um", "uh", "erm", "er", "ah"],
+    "ambiguous": ["so", "okay", "right", "like"],
+    "ambiguous_to_review": true
+  },
+  "retakes": { "detect": true, "pick": "best", "cues": ["let me redo that", "let me try that again", "oops", "wait", "sorry", "actually no"] },
+  "hook": { "policy": "outcome_first", "max_s": 20, "review": true },
+  "broll": { "density_per_s": null, "max_dur_s": 6, "only_when": ["context the screen cannot show"] },
+  "segmentation": { "unit": "step", "chapters": true, "min_chapter_s": 20 },
+  "extras": { "zoom_callouts": true, "retime_markers_over_loading": true },
+  "review_emphasis": ["step order", "skipped steps"],
+  "graphics_defaults": { "lower_third_on_first_appearance": false, "chapter_cards": true, "callouts": "per step (zoom/callout template)" },
+  "edit_plan_rules": [
+    "Use the Analyst's screen_state notes to find steps; one chapter per step unless told otherwise.",
+    "Never jump-cut inside a continuous screen action; cut only between actions.",
+    "Waiting/loading: cut it or add a retime marker, per stages.edit_plan.tutorial_dead_air.",
+    "Keep short thinking pauses after a step completes.",
+    "Open with the outcome (what the viewer will have at the end).",
+    "Flag apparently skipped steps (screen state jumps without explanation) as review items."
+  ]
+}

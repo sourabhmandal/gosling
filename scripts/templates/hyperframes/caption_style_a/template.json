@@ -1,0 +1,15 @@
+{
+  "name": "caption_style_a",
+  "description": "Burned-in styled caption pill centered in the lower safe area.",
+  "default_duration_s": 2.5,
+  "alpha": true,
+  "entry": "index.html",
+  "params": {
+    "text": { "type": "string", "required": true, "max_chars": 80, "description": "Caption text (up to 2 lines)" },
+    "highlight": { "type": "string", "required": false, "max_chars": 30, "default": "", "description": "Optional word/phrase to highlight in accent color" },
+    "accent_color": { "type": "color", "required": false, "default": "#FF5A1F" },
+    "bg_color": { "type": "color", "required": false, "default": "#0B0B0F" },
+    "text_color": { "type": "color", "required": false, "default": "#FFFFFF" },
+    "font": { "type": "string", "required": false, "default": "Inter, -apple-system, BlinkMacSystemFont, sans-serif" }
+  }
+}

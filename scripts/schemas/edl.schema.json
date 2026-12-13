@@ -1,0 +1,464 @@
+{
+  "$defs": {
+    "BRoll": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "default": "",
+          "title": "Id",
+          "type": "string"
+        },
+        "clip": {
+          "title": "Clip",
+          "type": "string"
+        },
+        "at": {
+          "$ref": "#/$defs/WordRef"
+        },
+        "dur_s": {
+          "exclusiveMinimum": 0,
+          "maximum": 30,
+          "title": "Dur S",
+          "type": "number"
+        },
+        "src_in_s": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Src In S"
+        },
+        "scene": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "use this scene's start as src_in",
+          "title": "Scene"
+        },
+        "reason": {
+          "default": "",
+          "title": "Reason",
+          "type": "string"
+        },
+        "review": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Review"
+        }
+      },
+      "required": [
+        "clip",
+        "at",
+        "dur_s"
+      ],
+      "title": "BRoll",
+      "type": "object"
+    },
+    "Chapter": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "default": "",
+          "title": "Id",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "at": {
+          "$ref": "#/$defs/WordRef"
+        }
+      },
+      "required": [
+        "title",
+        "at"
+      ],
+      "title": "Chapter",
+      "type": "object"
+    },
+    "Cut": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "default": "",
+          "title": "Id",
+          "type": "string"
+        },
+        "clip": {
+          "title": "Clip",
+          "type": "string"
+        },
+        "in_word": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "In Word"
+        },
+        "out_word": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Out Word"
+        },
+        "scene": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "no-speech clips: one scene index",
+          "title": "Scene"
+        },
+        "scenes": {
+          "anyOf": [
+            {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "integer"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "no-speech clips: inclusive scene range",
+          "title": "Scenes"
+        },
+        "role": {
+          "default": "body",
+          "enum": [
+            "hook",
+            "body",
+            "outro",
+            "cold_open",
+            "broll_seq",
+            "step"
+          ],
+          "title": "Role",
+          "type": "string"
+        },
+        "note": {
+          "default": "",
+          "title": "Note",
+          "type": "string"
+        },
+        "review": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Review"
+        },
+        "locked": {
+          "default": false,
+          "description": "set by timeline_sync: manual Resolve change, never regenerate",
+          "title": "Locked",
+          "type": "boolean"
+        },
+        "speed": {
+          "default": 1.0,
+          "description": "retime hint; recorded as a marker, not applied",
+          "exclusiveMinimum": 0,
+          "title": "Speed",
+          "type": "number"
+        },
+        "angle": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "multicam: clip id of the camera to show",
+          "title": "Angle"
+        }
+      },
+      "required": [
+        "clip"
+      ],
+      "title": "Cut",
+      "type": "object"
+    },
+    "Marker": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "default": "",
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "default": "note",
+          "enum": [
+            "note",
+            "punch_in",
+            "zoom",
+            "retime",
+            "beat",
+            "camera_switch",
+            "review",
+            "todo"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "at": {
+          "$ref": "#/$defs/WordRef"
+        },
+        "note": {
+          "default": "",
+          "title": "Note",
+          "type": "string"
+        },
+        "dur_s": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dur S"
+        }
+      },
+      "required": [
+        "at"
+      ],
+      "title": "Marker",
+      "type": "object"
+    },
+    "Music": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "default": "",
+          "title": "Id",
+          "type": "string"
+        },
+        "clip": {
+          "title": "Clip",
+          "type": "string"
+        },
+        "at": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/WordRef"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "null = timeline start"
+        },
+        "src_in_s": {
+          "default": 0,
+          "title": "Src In S",
+          "type": "number"
+        },
+        "dur_s": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "null = to end of timeline/clip",
+          "title": "Dur S"
+        },
+        "note": {
+          "default": "",
+          "title": "Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "clip"
+      ],
+      "title": "Music",
+      "type": "object"
+    },
+    "WordRef": {
+      "additionalProperties": false,
+      "properties": {
+        "clip": {
+          "title": "Clip",
+          "type": "string"
+        },
+        "word": {
+          "minimum": 0,
+          "title": "Word",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "clip",
+        "word"
+      ],
+      "title": "WordRef",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "default": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "title": {
+      "default": "main",
+      "title": "Title",
+      "type": "string"
+    },
+    "video_type": {
+      "anyOf": [
+        {
+          "enum": [
+            "talking_head",
+            "tutorial",
+            "cinematic"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Video Type"
+    },
+    "profile": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Profile"
+    },
+    "target_seconds": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Target Seconds"
+    },
+    "cuts": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/Cut"
+      },
+      "title": "Cuts",
+      "type": "array"
+    },
+    "broll": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/BRoll"
+      },
+      "title": "Broll",
+      "type": "array"
+    },
+    "chapters": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/Chapter"
+      },
+      "title": "Chapters",
+      "type": "array"
+    },
+    "markers": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/Marker"
+      },
+      "title": "Markers",
+      "type": "array"
+    },
+    "music": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/Music"
+      },
+      "title": "Music",
+      "type": "array"
+    },
+    "notes": {
+      "default": "",
+      "title": "Notes",
+      "type": "string"
+    }
+  },
+  "title": "EDL",
+  "type": "object"
+}

@@ -1,0 +1,147 @@
+{
+  "$defs": {
+    "Word": {
+      "additionalProperties": false,
+      "properties": {
+        "i": {
+          "description": "word index within the clip, 0-based, contiguous",
+          "minimum": 0,
+          "title": "I",
+          "type": "integer"
+        },
+        "w": {
+          "description": "word text (raw: as heard; clean: corrected)",
+          "title": "W",
+          "type": "string"
+        },
+        "s": {
+          "description": "start, seconds from clip start",
+          "minimum": 0,
+          "title": "S",
+          "type": "number"
+        },
+        "e": {
+          "description": "end, seconds from clip start",
+          "minimum": 0,
+          "title": "E",
+          "type": "number"
+        },
+        "conf": {
+          "default": 1.0,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Conf",
+          "type": "number"
+        },
+        "spk": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "speaker label, only if diarized/mapped",
+          "title": "Spk"
+        }
+      },
+      "required": [
+        "i",
+        "w",
+        "s",
+        "e"
+      ],
+      "title": "Word",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "<clip>.words.json: raw, immutable after transcribe (speaker labels may be added by merge_speakers).",
+  "properties": {
+    "schema_version": {
+      "default": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "clip": {
+      "title": "Clip",
+      "type": "string"
+    },
+    "language": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Language"
+    },
+    "backend": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Backend"
+    },
+    "model": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Model"
+    },
+    "speech": {
+      "default": true,
+      "title": "Speech",
+      "type": "boolean"
+    },
+    "duration_s": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Duration S"
+    },
+    "speakers": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Speakers",
+      "type": "array"
+    },
+    "words": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/Word"
+      },
+      "title": "Words",
+      "type": "array"
+    }
+  },
+  "required": [
+    "clip"
+  ],
+  "title": "WordsFile",
+  "type": "object"
+}

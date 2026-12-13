@@ -1,0 +1,58 @@
+{
+  "$defs": {
+    "Silence": {
+      "additionalProperties": true,
+      "properties": {
+        "s": {
+          "title": "S",
+          "type": "number"
+        },
+        "e": {
+          "title": "E",
+          "type": "number"
+        },
+        "d": {
+          "title": "D",
+          "type": "number"
+        }
+      },
+      "required": [
+        "s",
+        "e",
+        "d"
+      ],
+      "title": "Silence",
+      "type": "object"
+    }
+  },
+  "additionalProperties": true,
+  "properties": {
+    "clip": {
+      "title": "Clip",
+      "type": "string"
+    },
+    "threshold_db": {
+      "default": -35,
+      "title": "Threshold Db",
+      "type": "number"
+    },
+    "min_silence_s": {
+      "default": 0.5,
+      "title": "Min Silence S",
+      "type": "number"
+    },
+    "silences": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/Silence"
+      },
+      "title": "Silences",
+      "type": "array"
+    }
+  },
+  "required": [
+    "clip"
+  ],
+  "title": "SilenceFile",
+  "type": "object"
+}

@@ -1,0 +1,15 @@
+{
+  "name": "lower_third",
+  "description": "Clean animated speaker name and title bar in the bottom-left safe area.",
+  "default_duration_s": 4.5,
+  "alpha": true,
+  "entry": "index.html",
+  "params": {
+    "name": { "type": "string", "required": true, "max_chars": 34, "description": "Speaker full name" },
+    "title": { "type": "string", "required": false, "max_chars": 48, "default": "", "description": "Role or affiliation" },
+    "accent_color": { "type": "color", "required": false, "default": "#FF5A1F" },
+    "bg_color": { "type": "color", "required": false, "default": "#0B0B0F" },
+    "text_color": { "type": "color", "required": false, "default": "#FFFFFF" },
+    "font": { "type": "string", "required": false, "default": "Inter, -apple-system, BlinkMacSystemFont, sans-serif" }
+  }
+}

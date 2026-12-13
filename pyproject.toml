@@ -1,14 +1,32 @@
 [project]
 name = "gosling"
-version = "0.1.0"
-description = "Add your description here"
+version = "0.2.0"
+description = "Agent-driven, human-guided video editor pipeline (macOS). Footage in, DaVinci Resolve timeline out."
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
     "av<17",
     "faster-whisper>=1.2.1",
+    "mlx-whisper>=0.4.2; sys_platform == 'darwin' and platform_machine == 'arm64'",
     "jsonschema>=4.26.0",
+    "pydantic>=2.9",
     "opentimelineio>=0.18.1",
     "opentimelineio-plugins>=0.18.1",
     "otio-fcpx-xml-adapter>=1.0.0",
+    "scenedetect[opencv-headless]>=0.6.5",
+    "pillow>=11.0",
+    "numpy>=2.0",
 ]
+
+[project.optional-dependencies]
+# speaker diarization (only when a shared mic carries 2+ speakers)
+diarize = ["pyannote.audio>=3.3"]
+# beat grid for cinematic profile
+beats = ["librosa>=0.10.2"]
+# CLIP b-roll search index
+broll = ["sentence-transformers>=3.3"]
+# optional MCP wrapper (scripts/mcp_server.py)
+mcp = ["mcp>=1.2"]
+
+[tool.uv]
+package = false

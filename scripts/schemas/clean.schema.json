@@ -1,0 +1,105 @@
+{
+  "$defs": {
+    "Word": {
+      "additionalProperties": false,
+      "properties": {
+        "i": {
+          "description": "word index within the clip, 0-based, contiguous",
+          "minimum": 0,
+          "title": "I",
+          "type": "integer"
+        },
+        "w": {
+          "description": "word text (raw: as heard; clean: corrected)",
+          "title": "W",
+          "type": "string"
+        },
+        "s": {
+          "description": "start, seconds from clip start",
+          "minimum": 0,
+          "title": "S",
+          "type": "number"
+        },
+        "e": {
+          "description": "end, seconds from clip start",
+          "minimum": 0,
+          "title": "E",
+          "type": "number"
+        },
+        "conf": {
+          "default": 1.0,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Conf",
+          "type": "number"
+        },
+        "spk": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "speaker label, only if diarized/mapped",
+          "title": "Spk"
+        }
+      },
+      "required": [
+        "i",
+        "w",
+        "s",
+        "e"
+      ],
+      "title": "Word",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "<clip>.clean.json: same words/timestamps as raw; only `w` text may differ. `groups` = caption lines.",
+  "properties": {
+    "schema_version": {
+      "default": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "clip": {
+      "title": "Clip",
+      "type": "string"
+    },
+    "words": {
+      "items": {
+        "$ref": "#/$defs/Word"
+      },
+      "title": "Words",
+      "type": "array"
+    },
+    "groups": {
+      "default": [],
+      "description": "caption groups as inclusive [first_i, last_i]",
+      "items": {
+        "maxItems": 2,
+        "minItems": 2,
+        "prefixItems": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "integer"
+          }
+        ],
+        "type": "array"
+      },
+      "title": "Groups",
+      "type": "array"
+    }
+  },
+  "required": [
+    "clip",
+    "words"
+  ],
+  "title": "CleanFile",
+  "type": "object"
+}

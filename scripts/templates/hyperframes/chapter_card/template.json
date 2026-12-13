@@ -1,0 +1,15 @@
+{
+  "name": "chapter_card",
+  "description": "Compact chapter marker badge / translucent header banner.",
+  "default_duration_s": 3.0,
+  "alpha": true,
+  "entry": "index.html",
+  "params": {
+    "number": { "type": "string", "required": false, "max_chars": 8, "default": "", "description": "Optional chapter index e.g. '01'" },
+    "title": { "type": "string", "required": true, "max_chars": 44, "description": "Chapter title" },
+    "accent_color": { "type": "color", "required": false, "default": "#FF5A1F" },
+    "bg_color": { "type": "color", "required": false, "default": "#0B0B0F" },
+    "text_color": { "type": "color", "required": false, "default": "#FFFFFF" },
+    "font": { "type": "string", "required": false, "default": "Inter, -apple-system, BlinkMacSystemFont, sans-serif" }
+  }
+}

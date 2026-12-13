@@ -1,0 +1,82 @@
+{
+  "$defs": {
+    "Scene": {
+      "additionalProperties": true,
+      "properties": {
+        "index": {
+          "title": "Index",
+          "type": "integer"
+        },
+        "start_s": {
+          "title": "Start S",
+          "type": "number"
+        },
+        "end_s": {
+          "title": "End S",
+          "type": "number"
+        },
+        "borderline": {
+          "default": false,
+          "title": "Borderline",
+          "type": "boolean"
+        },
+        "score": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Score"
+        }
+      },
+      "required": [
+        "index",
+        "start_s",
+        "end_s"
+      ],
+      "title": "Scene",
+      "type": "object"
+    }
+  },
+  "additionalProperties": true,
+  "properties": {
+    "clip": {
+      "title": "Clip",
+      "type": "string"
+    },
+    "fps": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Fps"
+    },
+    "threshold": {
+      "default": 27.0,
+      "title": "Threshold",
+      "type": "number"
+    },
+    "scenes": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/Scene"
+      },
+      "title": "Scenes",
+      "type": "array"
+    }
+  },
+  "required": [
+    "clip"
+  ],
+  "title": "ScenesFile",
+  "type": "object"
+}

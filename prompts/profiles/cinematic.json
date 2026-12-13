@@ -1,0 +1,22 @@
+{
+  "name": "cinematic",
+  "description": "Shot-driven, often with music and little or no speech. Shot rhythm and music drive the edit.",
+  "primary_driver": "shots+music",
+  "pacing": { "avg_shot_s": [2, 6], "jump_cuts_ok": false, "held_shots_ok": true, "max_shot_s": 12 },
+  "silence": { "policy": "never_trim" },
+  "fillers": { "policy": "none" },
+  "retakes": { "detect": false },
+  "hook": { "policy": "optional_cold_open", "max_s": 10, "review": false },
+  "broll": { "density_per_s": null, "max_dur_s": 12, "only_when": ["b-roll IS the primary content"] },
+  "segmentation": { "unit": "sequence", "chapters": false, "acts": true },
+  "extras": { "beat_grid_markers": true, "cut_on_beats": true },
+  "review_emphasis": ["shot order", "match cuts"],
+  "graphics_defaults": { "lower_third_on_first_appearance": false, "chapter_cards": false, "callouts": "none", "title_card": true },
+  "edit_plan_rules": [
+    "Build the edit from scene-based cuts ({clip, scene} or {clip, scenes:[a,b]}), not word ranges, for no-speech clips.",
+    "Prefer usability=good shots; avoid sensitive or avoid-listed shots.",
+    "Order by stages.edit_plan.shot_order (story or mood). Vary shot types (wide -> medium -> close).",
+    "If a music track exists, add beat markers and aim cut points at beats (the validator snaps to frames; beat alignment is recorded as markers for Resolve).",
+    "Treat silence as content: never trim it."
+  ]
+}

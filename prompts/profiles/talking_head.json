@@ -1,0 +1,27 @@
+{
+  "name": "talking_head",
+  "description": "One or more people speaking to camera. The transcript drives the edit.",
+  "primary_driver": "transcript",
+  "pacing": { "avg_shot_s": [4, 8], "jump_cuts_ok": true, "max_shot_s": 20 },
+  "silence": { "policy": "aggressive", "keep_breath_s": 0.25, "trim_above_s": 0.6 },
+  "fillers": {
+    "policy": "remove",
+    "words": ["um", "uh", "erm", "er", "ah", "hmm", "mm", "you know", "i mean"],
+    "ambiguous": ["like", "so", "right", "okay", "actually", "basically", "literally", "well"],
+    "ambiguous_to_review": true
+  },
+  "retakes": { "detect": true, "pick": "best", "cues": ["let me redo", "let me start again", "sorry", "one more time", "again", "take two", "scratch that"] },
+  "hook": { "policy": "strongest_line_to_front", "max_s": 15, "review": true },
+  "broll": { "density_per_s": [20, 30], "max_dur_s": 8, "only_when": ["visual mention", "cover a jump cut"] },
+  "segmentation": { "unit": "topic", "chapters": true, "min_chapter_s": 45 },
+  "extras": { "punch_in_markers_on_cuts": true, "punch_in_every_nth_jump_cut": 2 },
+  "review_emphasis": ["take choice", "hook"],
+  "graphics_defaults": { "lower_third_on_first_appearance": true, "chapter_cards": true, "callouts": "rare" },
+  "edit_plan_rules": [
+    "Cut on phrase boundaries; never inside a word.",
+    "Keep a ~0.25 s breath between sentences; remove longer dead air by splitting cuts.",
+    "Remove fillers and false starts by splitting cuts around them; send ambiguous ones to review.",
+    "When a line has several takes, keep the best (clean delivery, complete, good energy); later takes usually win ties.",
+    "Add a punch_in marker on every second jump cut so Resolve can scale 110-120%."
+  ]
+}

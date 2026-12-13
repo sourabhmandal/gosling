@@ -1,28 +1,31 @@
-Inputs: analysis/transcript_view.txt (words are `index:word`), analysis/scenes.json (if present).
-Output: edl/edl.json matching scripts/edl.schema.json. Never write timestamps or frames.
+# Agentic Video Editor (Gosling)
 
-## Rules:
+This workspace is an **agent-driven, human-guided video editing project** targeting macOS and DaVinci Resolve Free.
 
-- Reference only word indices from transcript_view.txt. Cut at phrase boundaries, never mid-word.
-- Retakes: when a line appears multiple times, keep the best take (clean delivery, no stumbles,
-  best energy). Put the reason in `note`.
-- Remove filler (um, uh, "you know") and false starts by splitting cuts around them.
-- Hook: choose the strongest 5-15s claim and make it cuts[0] with role "hook".
-- Add `chapter` titles at topic changes.
-- B-roll: only where the speaker mentions something visual or a jump cut needs covering.
-  Every entry needs a `reason`. Max 8s each. Only use clips from raw/ listed in analysis/broll_index.json.
-- Do not invent words or ranges. If unsure, keep more rather than less.
-- Never modify or delete anything in 01_raw/ directory
-- All output go to numbered folders; never over-write, version files (i.e. v001, v002, etc)
-- Target: 1080p/30, audio -14 LUFS (Youtube) unless told otherwise.
-- Every cut decision must be written in 04_edl_xmls/cutlog.md; use simple plain text format with timecode and reason.
-- Export timelines as as FCPXML or EDL with source timecodes intact.
-- Ask before running anything longer than 10 minutes.
+## Core Rules
 
-## Edit decision task
+1. **Originals are sacred.** Never modify, rename, or delete anything in `01_raw/`. Timelines always link to originals (or conformed mezzanines when VFR conform is enabled).
+2. **Audio is never processed.** Audio tracks (A-roll dialogue, music) are placed on the timeline untouched. No loudness normalization, compression, EQ, or audio QC.
+3. **LLM decides, scripts execute.** Work strictly in **word indexes** and **clip IDs** — never compute frame math or timestamps by hand. Every agent-authored JSON (`notes.json`, `clean.json`, `edl.json`, `graphics.json`) MUST pass its validator script.
+4. **Files are the only interface.** Read and write only your stage's designated folders. Never overwrite approved EDLs without backing up to `05_edl/history/` (scripts handle this automatically).
+5. **Ask less over time.** Before running any stage, run `uv run python scripts/preflight.py <stage> --json`. Ask only the unanswered questions it returns, grouped together. Record answers with `scripts/config_set.py`. Offer "make this my default for future projects?" once for global-scope answers.
+6. **Doubt is a first-class output.** Never guess silently when uncertain (ambiguous takes, borderline cuts, low-confidence words, possible private screens, text overflow). Append a review item via `scripts/review.py add` and reference its ID (`"review": "r017"`).
+7. **Context discipline.** Never dump whole transcripts or all contact sheets into one context. Use `scripts/transcript_view.py` windows/chunks and process one clip/chunk at a time (or spawn subagents for large libraries).
 
-Workflow:
-1. Write edl/edl.json.
-2. Run: python scripts/resolve_edl.py 30   (use the project fps)
-3. If it prints errors, fix edl.json and rerun until it prints OK. Never edit the validator.
-4. Stop and summarize: total duration, chapters, hook choice, cuts removed. Wait for my approval.
+## Entry Point & Skills
+
+Workspace skills live in `.agents/skills/<name>/SKILL.md`:
+
+- **`director`** — Start here for any editing request. Orchestrates status, preflight, stage skills, autonomy mode (`guided`, `batch`, `express`), and partial runs ("only captions").
+- **`project-init`** — Scaffold project, run `doctor`, gather brief.
+- **`doctor`** — Verify macOS tools (`ffmpeg`, `ffprobe`, `uv`, `node`), Apple Silicon backends, disk space, and HyperFrames alpha support.
+- **`ingest`** → **`transcribe`** → **`analyze`** → **`captions`** → **`broll-index`** → **`edit-plan`** → **`review`** → **`graphics-plan`** → **`graphics-render`** → **`timeline-build`** → **`revise`**.
+
+## Quick Commands
+
+```bash
+uv run python scripts/doctor.py --json
+uv run python scripts/status.py --json
+uv run python scripts/preflight.py <stage> --json
+uv run python scripts/review.py summary --json
+```

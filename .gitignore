@@ -1,1 +1,25 @@
+# OS / editor
 .DS_Store
+._*
+*.swp
+.idea/
+.vscode/
+
+# Python / Node
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+scripts/templates/hyperframes/node_modules/
+
+# Large media & caches (originals live in 01_raw, proxies in 02_proxies, renders in 07_exports)
+01_raw/*
+!01_raw/_support/
+!01_raw/.gitkeep
+02_proxies/
+03_analysis/*.sheet_*.jpg
+03_analysis/review/*.jpg
+03_analysis/_logs/
+03_analysis/broll_index.npy
+07_exports/

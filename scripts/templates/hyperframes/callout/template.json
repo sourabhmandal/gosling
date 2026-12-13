@@ -1,0 +1,16 @@
+{
+  "name": "callout",
+  "description": "Tutorial / key-point callout badge (top-right or custom position) for stats, shortcuts, or zoom highlights.",
+  "default_duration_s": 3.5,
+  "alpha": true,
+  "entry": "index.html",
+  "params": {
+    "label": { "type": "string", "required": false, "max_chars": 24, "default": "TIP", "description": "Short badge kicker" },
+    "text": { "type": "string", "required": true, "max_chars": 64, "description": "Callout body text" },
+    "position": { "type": "string", "required": false, "default": "top-right", "description": "top-right | top-left | bottom-right" },
+    "accent_color": { "type": "color", "required": false, "default": "#FF5A1F" },
+    "bg_color": { "type": "color", "required": false, "default": "#0B0B0F" },
+    "text_color": { "type": "color", "required": false, "default": "#FFFFFF" },
+    "font": { "type": "string", "required": false, "default": "Inter, -apple-system, BlinkMacSystemFont, sans-serif" }
+  }
+}

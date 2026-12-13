@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Caption Style A</title>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: {{WIDTH}}px; height: {{HEIGHT}}px;
+      background: {{CANVAS_BG}};
+      overflow: hidden;
+      font-family: {{FONT}};
+    }
+    #root { position: relative; width: 100%; height: 100%; display: flex; justify-content: center; align-items: flex-end; padding-bottom: 9%; }
+    .cap {
+      max-width: 78%;
+      padding: 14px 28px;
+      border-radius: 12px;
+      background: {{BG_COLOR}};
+      color: {{TEXT_COLOR}};
+      font-size: 42px; font-weight: 700; line-height: 1.25;
+      text-align: center;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.42);
+    }
+    .hl { color: {{ACCENT_COLOR}}; }
+  </style>
+</head>
+<body>
+  <div id="root" data-composition-id="caption_style_a" data-width="{{WIDTH}}" data-height="{{HEIGHT}}" data-start="0" data-duration="{{DURATION}}">
+    <div class="cap" id="cap"></div>
+  </div>
+  <script>
+    const PARAMS = {{PARAMS_JSON}};
+    const DUR = {{DURATION}};
+    const el = document.getElementById("cap");
+    const txt = PARAMS.text || "";
+    const hl = PARAMS.highlight || "";
+    if (hl && txt.includes(hl)) {
+      const idx = txt.indexOf(hl);
+      el.appendChild(document.createTextNode(txt.slice(0, idx)));
+      const sp = document.createElement("span");
+      sp.className = "hl";
+      sp.textContent = hl;
+      el.appendChild(sp);
+      el.appendChild(document.createTextNode(txt.slice(idx + hl.length)));
+    } else {
+      el.textContent = txt;
+    }
+
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#cap", { scale: 0.94, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.16, ease: "power2.out" }, 0)
+      .to("#cap", { opacity: 0, duration: 0.14 }, Math.max(0.25, DUR - 0.16));
+    window.__timelines = window.__timelines || {};
+    window.__timelines["caption_style_a"] = tl;
+  </script>
+</body>
+</html>

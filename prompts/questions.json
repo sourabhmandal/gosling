@@ -1,0 +1,486 @@
+{
+  "schema_version": 1,
+  "notes": "Question bank. Ask rule: see scripts/lib/questions.py. Every question has a config_path (or answer_path for map/list answers merged into existing config). Answers are written by scripts/config_set.py.",
+  "questions": [
+    {
+      "id": "video_type",
+      "stage": "project_init",
+      "text": "What kind of video is this?",
+      "type": "single_select",
+      "options": [
+        {"label": "Talking-head (one or more people speaking to camera)", "sets": {"brief.video_type": "talking_head", "stages.edit_plan.profile": "talking_head"}},
+        {"label": "Tutorial (screen recording, maybe with webcam)", "sets": {"brief.video_type": "tutorial", "stages.edit_plan.profile": "tutorial"}},
+        {"label": "Cinematic (shot-driven, music, little or no speech)", "sets": {"brief.video_type": "cinematic", "stages.edit_plan.profile": "cinematic"}}
+      ],
+      "config_path": "brief.video_type",
+      "remember_scope": "project",
+      "recommended": 0,
+      "blocking": true,
+      "level": "minimal"
+    },
+    {
+      "id": "platform",
+      "stage": "project_init",
+      "text": "Where will it be published?",
+      "type": "single_select",
+      "options": [
+        {"label": "YouTube (16:9)", "sets": {"brief.platform": "youtube", "output.aspect": "16:9", "output.resolution": [1920, 1080]}},
+        {"label": "Shorts / Reels / TikTok (9:16)", "sets": {"brief.platform": "shorts", "output.aspect": "9:16", "output.resolution": [1080, 1920]}},
+        {"label": "LinkedIn / X (16:9)", "sets": {"brief.platform": "social", "output.aspect": "16:9", "output.resolution": [1920, 1080]}},
+        {"label": "Internal / course / other (16:9)", "sets": {"brief.platform": "other", "output.aspect": "16:9", "output.resolution": [1920, 1080]}}
+      ],
+      "config_path": "brief.platform",
+      "remember_scope": "global",
+      "recommended": 0,
+      "blocking": false,
+      "level": "minimal"
+    },
+    {
+      "id": "target_minutes",
+      "stage": "project_init",
+      "text": "Roughly how long should the finished video be, in minutes? (0 = as long as the content needs)",
+      "type": "number",
+      "config_path": "brief.target_minutes",
+      "remember_scope": "project",
+      "default": 0,
+      "blocking": false,
+      "level": "minimal"
+    },
+    {
+      "id": "audience_goal",
+      "stage": "project_init",
+      "text": "Who is the audience, and what is the one-sentence goal of the video? (used for hook and cut decisions)",
+      "type": "text",
+      "config_path": "brief.goal",
+      "remember_scope": "project",
+      "blocking": false,
+      "level": "normal",
+      "help": "Optionally also set brief.audience with config_set.py."
+    },
+    {
+      "id": "has_script",
+      "stage": "project_init",
+      "text": "Is there a script, outline or reference video?",
+      "type": "single_select",
+      "options": [
+        {"label": "No", "sets": {"brief.has_script": false}},
+        {"label": "Yes, a script or outline (I'll put it in 01_raw/_support/script.md)", "sets": {"brief.has_script": true, "brief.script_path": "01_raw/_support/script.md"}},
+        {"label": "Yes, a reference video in 01_raw/_support/", "sets": {"brief.has_script": false, "brief.tone_refs": ["01_raw/_support"]}}
+      ],
+      "config_path": "brief.has_script",
+      "remember_scope": "project",
+      "recommended": 0,
+      "blocking": false,
+      "level": "normal"
+    },
+    {
+      "id": "language",
+      "stage": "project_init",
+      "text": "What language is spoken? Is more than one used?",
+      "type": "single_select",
+      "options": [
+        {"label": "English", "sets": {"brief.language": "en"}},
+        {"label": "Hindi", "sets": {"brief.language": "hi"}},
+        {"label": "Mixed / more than one language (auto-detect per clip)", "sets": {"brief.language": "auto"}}
+      ],
+      "config_path": "brief.language",
+      "remember_scope": "global",
+      "recommended": 0,
+      "blocking": false,
+      "level": "minimal",
+      "help": "Any other language: answer with its ISO 639-1 code (e.g. 'es'); unmatched answers are stored verbatim."
+    },
+    {
+      "id": "autonomy",
+      "stage": "project_init",
+      "text": "How should I work with you?",
+      "type": "single_select",
+      "options": [
+        {"label": "Guided: stop at every checkpoint and ask everything (best for a first project)", "sets": {"preferences.autonomy": "guided"}},
+        {"label": "Batch: run stages, stop only for required questions and review items", "sets": {"preferences.autonomy": "batch"}},
+        {"label": "Express: use recommended defaults, queue all doubts, one review at the end", "sets": {"preferences.autonomy": "express"}}
+      ],
+      "config_path": "preferences.autonomy",
+      "remember_scope": "global",
+      "recommended": 0,
+      "blocking": false,
+      "level": "minimal"
+    },
+
+    {
+      "id": "timeline_fps",
+      "stage": "ingest",
+      "text": "Clips run at different frame rates ({facts.fps_values}). Which should the timeline use?",
+      "type": "single_select",
+      "options": [
+        {"label": "Most common frame rate among A-roll (recommended)", "sets": {"output.fps_policy": "majority_aroll"}},
+        {"label": "23.976", "sets": {"output.fps": "24000/1001", "output.fps_policy": "fixed"}},
+        {"label": "24", "sets": {"output.fps": 24, "output.fps_policy": "fixed"}},
+        {"label": "25", "sets": {"output.fps": 25, "output.fps_policy": "fixed"}},
+        {"label": "29.97", "sets": {"output.fps": "30000/1001", "output.fps_policy": "fixed"}},
+        {"label": "30", "sets": {"output.fps": 30, "output.fps_policy": "fixed"}},
+        {"label": "59.94", "sets": {"output.fps": "60000/1001", "output.fps_policy": "fixed"}},
+        {"label": "60", "sets": {"output.fps": 60, "output.fps_policy": "fixed"}}
+      ],
+      "config_path": null,
+      "ask_when": "facts.mixed_fps and output.fps_policy == 'ask_if_mixed'",
+      "remember_scope": "project",
+      "recommended": 0,
+      "blocking": true,
+      "level": "minimal"
+    },
+    {
+      "id": "conform_vfr",
+      "stage": "ingest",
+      "text": "Some clips have variable frame rate (typical of phones and screen recorders), which can drift out of sync in Resolve. Create constant-frame-rate conformed copies (ProRes in 02_proxies/mezzanine/)?",
+      "type": "single_select",
+      "options": [
+        {"label": "Yes, conform them (recommended, uses extra disk space)", "sets": {"stages.ingest.conform_vfr": true}},
+        {"label": "No, link the originals as they are", "sets": {"stages.ingest.conform_vfr": false}}
+      ],
+      "config_path": "stages.ingest.conform_vfr",
+      "ask_when": "config_path is null and len(facts.vfr_clips) > 0",
+      "remember_scope": "global",
+      "recommended": 0,
+      "blocking": true,
+      "level": "minimal"
+    },
+    {
+      "id": "role_overrides",
+      "stage": "ingest",
+      "text": "I can't tell whether these clips are A-roll, B-roll, screen recordings or music: {facts.uncertain_roles}. Please classify them (answer as JSON: {\"<clip_id>\": \"a_roll|b_roll|screen|music|still\"}).",
+      "type": "map",
+      "config_path": null,
+      "answer_path": "role_overrides",
+      "ask_when": "len(facts.uncertain_roles) > 0",
+      "remember_scope": "project",
+      "blocking": false,
+      "level": "minimal",
+      "help": "Unanswered: talking clips with audio become a_roll, others b_roll."
+    },
+    {
+      "id": "multicam_groups",
+      "stage": "ingest",
+      "text": "These clips look like the same take from different cameras: {facts.multicam_candidates}. Are they? (answer as JSON: {\"<group_name>\": [\"clip_a\", \"clip_b\"]}, or {} for no)",
+      "type": "map",
+      "config_path": null,
+      "answer_path": "stages.ingest.multicam_groups",
+      "ask_when": "len(facts.multicam_unconfirmed) > 0",
+      "remember_scope": "project",
+      "blocking": false,
+      "level": "normal"
+    },
+
+    {
+      "id": "diarize_needed",
+      "stage": "transcribe",
+      "text": "How many people speak in this video, and how were they recorded?",
+      "type": "single_select",
+      "options": [
+        {"label": "Just one person", "sets": {"stages.transcribe.diarize": false, "brief.speakers": 1}},
+        {"label": "2+ people, one shared mic/track", "sets": {"stages.transcribe.diarize": true}, "followup": "num_speakers"},
+        {"label": "2+ people, each on their own mic or camera", "sets": {"stages.transcribe.diarize": false, "stages.transcribe.speaker_from": "clip"}, "followup": "clip_speakers"},
+        {"label": "Not sure: test the first 3 minutes", "sets": {"stages.transcribe.diarize": "probe"}}
+      ],
+      "config_path": "stages.transcribe.diarize",
+      "ask_when": "config_path is null and facts.speech_clips != 0",
+      "remember_scope": "project",
+      "recommended": 0,
+      "blocking": true,
+      "level": "minimal"
+    },
+    {
+      "id": "num_speakers",
+      "stage": "transcribe",
+      "text": "How many speakers? (optional hint for diarization; 0 = let it decide)",
+      "type": "number",
+      "config_path": "stages.transcribe.num_speakers",
+      "ask_when": "config_path is null and stages.transcribe.diarize == true",
+      "remember_scope": "project",
+      "default": 0,
+      "blocking": false,
+      "level": "normal"
+    },
+    {
+      "id": "clip_speakers",
+      "stage": "transcribe",
+      "text": "Who is on each mic/camera? (answer as JSON: {\"<clip_id>\": \"Speaker name\"})",
+      "type": "map",
+      "config_path": null,
+      "answer_path": "stages.transcribe.clip_speakers",
+      "ask_when": "stages.transcribe.speaker_from == 'clip' and len(stages.transcribe.clip_speakers) == 0",
+      "remember_scope": "project",
+      "blocking": true,
+      "level": "minimal"
+    },
+    {
+      "id": "hf_token",
+      "stage": "transcribe",
+      "text": "Speaker diarization (pyannote) needs a Hugging Face token. Please `export HF_TOKEN=...` in the shell that runs the agent (it is never stored in JSON), accept the pyannote/speaker-diarization-3.1 model terms on huggingface.co, then say 'done'.",
+      "type": "check",
+      "config_path": null,
+      "ask_when": "stages.transcribe.diarize in [true, 'probe'] and not env.HF_TOKEN",
+      "remember_scope": "never",
+      "blocking": true,
+      "level": "minimal"
+    },
+    {
+      "id": "multi_language",
+      "stage": "transcribe",
+      "text": "Does any clip switch between languages?",
+      "type": "single_select",
+      "options": [
+        {"label": "No, one language throughout", "sets": {}},
+        {"label": "Yes, auto-detect per clip", "sets": {"brief.language": "auto"}}
+      ],
+      "config_path": "brief.language",
+      "ask_when": "config_path is null",
+      "remember_scope": "project",
+      "recommended": 0,
+      "default": "auto",
+      "blocking": false,
+      "level": "normal"
+    },
+
+    {
+      "id": "analyze_avoid",
+      "stage": "analyze",
+      "text": "Are there parts of the footage I should always avoid, such as a logo, a person, or an NSFW or private screen? (comma-separated list, or 'none')",
+      "type": "list",
+      "config_path": "stages.analyze.avoid",
+      "remember_scope": "global",
+      "default": [],
+      "blocking": false,
+      "level": "normal"
+    },
+
+    {
+      "id": "glossary",
+      "stage": "captions",
+      "text": "Which names, brands and jargon should I always spell a certain way? (comma-separated, e.g. 'Sourabh, HyperFrames, DaVinci Resolve', or 'none')",
+      "type": "list",
+      "config_path": null,
+      "answer_path": "preferences.glossary",
+      "also_sets": {"preferences.glossary_asked": true},
+      "ask_when": "len(preferences.glossary) == 0 and not preferences.glossary_asked",
+      "remember_scope": "global",
+      "blocking": false,
+      "level": "normal",
+      "help": "Answer also sets preferences.glossary_asked=true so it is not asked again."
+    },
+    {
+      "id": "captions_style",
+      "stage": "captions",
+      "text": "Captions: burned-in styled captions, an SRT track only, or both?",
+      "type": "single_select",
+      "options": [
+        {"label": "SRT track only (edit/toggle in Resolve)", "sets": {"stages.captions.style": "srt_only"}},
+        {"label": "Burned-in styled captions (rendered graphics)", "sets": {"stages.captions.style": "burned_overlay"}},
+        {"label": "Both", "sets": {"stages.captions.style": "both"}}
+      ],
+      "config_path": "stages.captions.style",
+      "remember_scope": "global",
+      "recommended": 0,
+      "blocking": false,
+      "level": "minimal"
+    },
+
+    {
+      "id": "broll_enabled",
+      "stage": "broll_index",
+      "text": "Do you have B-roll to match against what is said? (builds a searchable index of 01_raw/b_roll)",
+      "type": "single_select",
+      "options": [
+        {"label": "Yes, index it", "sets": {"stages.broll_index.enabled": true}},
+        {"label": "No B-roll (skip; no b-roll slots will be planned)", "sets": {"stages.broll_index.enabled": false}}
+      ],
+      "config_path": "stages.broll_index.enabled",
+      "ask_when": "config_path is null",
+      "remember_scope": "project",
+      "recommended": 0,
+      "default": false,
+      "blocking": false,
+      "level": "minimal"
+    },
+
+    {
+      "id": "remove_fillers",
+      "stage": "edit_plan",
+      "text": "Remove filler words (um, uh, you know) automatically? Ambiguous ones (like, so) go to review.",
+      "type": "single_select",
+      "options": [
+        {"label": "Yes", "sets": {"stages.edit_plan.remove_fillers": true}},
+        {"label": "No, keep natural speech", "sets": {"stages.edit_plan.remove_fillers": false}}
+      ],
+      "config_path": "stages.edit_plan.remove_fillers",
+      "ask_when": "config_path is null and brief.video_type in ['talking_head', 'tutorial']",
+      "remember_scope": "global",
+      "recommended": 0,
+      "blocking": false,
+      "level": "minimal"
+    },
+    {
+      "id": "custom_hook",
+      "stage": "edit_plan",
+      "text": "Do you want a different hook than the opening? I can pull the strongest line to the front.",
+      "type": "single_select",
+      "options": [
+        {"label": "Yes, pick the strongest line and propose it as a review item", "sets": {"stages.edit_plan.custom_hook": "auto"}},
+        {"label": "No, keep the natural opening", "sets": {"stages.edit_plan.custom_hook": "none"}}
+      ],
+      "config_path": "stages.edit_plan.custom_hook",
+      "ask_when": "config_path is null and brief.video_type == 'talking_head'",
+      "remember_scope": "project",
+      "recommended": 0,
+      "blocking": false,
+      "level": "normal"
+    },
+    {
+      "id": "tutorial_dead_air",
+      "stage": "edit_plan",
+      "text": "Waiting and loading time on screen: cut it, or keep it and mark it for speed-up in Resolve?",
+      "type": "single_select",
+      "options": [
+        {"label": "Cut it", "sets": {"stages.edit_plan.tutorial_dead_air": "cut"}},
+        {"label": "Keep it, add retime markers", "sets": {"stages.edit_plan.tutorial_dead_air": "retime"}}
+      ],
+      "config_path": "stages.edit_plan.tutorial_dead_air",
+      "ask_when": "config_path is null and brief.video_type == 'tutorial'",
+      "remember_scope": "global",
+      "recommended": 0,
+      "blocking": false,
+      "level": "minimal"
+    },
+    {
+      "id": "chapter_per_step",
+      "stage": "edit_plan",
+      "text": "Should every step be its own chapter?",
+      "type": "boolean",
+      "options": [
+        {"label": "Yes", "sets": {"stages.edit_plan.chapter_per_step": true}},
+        {"label": "No, group steps into larger chapters", "sets": {"stages.edit_plan.chapter_per_step": false}}
+      ],
+      "config_path": "stages.edit_plan.chapter_per_step",
+      "ask_when": "config_path is null and brief.video_type == 'tutorial'",
+      "remember_scope": "global",
+      "recommended": 0,
+      "blocking": false,
+      "level": "normal"
+    },
+    {
+      "id": "music_track",
+      "stage": "edit_plan",
+      "text": "Is there a music track to cut to?",
+      "type": "single_select",
+      "options": [
+        {"label": "Yes, use the clip(s) in 01_raw/music", "sets": {"stages.edit_plan.music_track": "auto"}},
+        {"label": "No music", "sets": {"stages.edit_plan.music_track": "none"}}
+      ],
+      "config_path": "stages.edit_plan.music_track",
+      "ask_when": "config_path is null and brief.video_type == 'cinematic'",
+      "remember_scope": "project",
+      "recommended": 0,
+      "blocking": false,
+      "level": "minimal"
+    },
+    {
+      "id": "shot_order",
+      "stage": "edit_plan",
+      "text": "Should shots follow a story order, or a mood-driven order?",
+      "type": "single_select",
+      "options": [
+        {"label": "Story order (chronological / narrative)", "sets": {"stages.edit_plan.shot_order": "story"}},
+        {"label": "Mood-driven (energy, rhythm, match cuts)", "sets": {"stages.edit_plan.shot_order": "mood"}}
+      ],
+      "config_path": "stages.edit_plan.shot_order",
+      "ask_when": "config_path is null and brief.video_type == 'cinematic'",
+      "remember_scope": "project",
+      "recommended": 0,
+      "blocking": false,
+      "level": "normal"
+    },
+    {
+      "id": "target_hard_limit",
+      "stage": "edit_plan",
+      "text": "Is the target length ({brief.target_minutes} min) a hard limit or a guide?",
+      "type": "single_select",
+      "options": [
+        {"label": "A guide (stay within the tolerance band)", "sets": {"brief.target_is_hard_limit": false}},
+        {"label": "A hard limit", "sets": {"brief.target_is_hard_limit": true}}
+      ],
+      "config_path": "brief.target_is_hard_limit",
+      "ask_when": "config_path is null and brief.target_minutes is not null and brief.target_minutes > 0",
+      "remember_scope": "project",
+      "recommended": 0,
+      "blocking": false,
+      "level": "normal"
+    },
+
+    {
+      "id": "lower_thirds",
+      "stage": "graphics_plan",
+      "text": "Who needs a lower third, and with what name and title? (answer as JSON: {\"<speaker label or clip id>\": {\"name\": \"...\", \"title\": \"...\"}}, or {} for none)",
+      "type": "map",
+      "config_path": null,
+      "answer_path": "people",
+      "also_sets": {"stages.graphics.lower_thirds": true},
+      "ask_when": "len(people) == 0 and stages.graphics.lower_thirds is null",
+      "remember_scope": "project",
+      "blocking": false,
+      "level": "minimal",
+      "help": "Saved to project.json people map; asked once per person."
+    },
+    {
+      "id": "chapter_cards",
+      "stage": "graphics_plan",
+      "text": "Do you want chapter title cards?",
+      "type": "single_select",
+      "options": [
+        {"label": "Use the profile default", "sets": {"stages.graphics.chapter_cards": "profile"}},
+        {"label": "Yes, a card at every chapter", "sets": {"stages.graphics.chapter_cards": true}},
+        {"label": "No chapter cards", "sets": {"stages.graphics.chapter_cards": false}}
+      ],
+      "config_path": "stages.graphics.chapter_cards",
+      "remember_scope": "global",
+      "recommended": 0,
+      "blocking": false,
+      "level": "normal"
+    },
+    {
+      "id": "brand_style",
+      "stage": "graphics_plan",
+      "text": "Brand colors, fonts and logo: any updates? (answer as JSON like {\"fonts\": [\"Inter\"], \"colors\": {\"primary\": \"#FF5A1F\"}, \"logo\": \"01_raw/_support/logo.png\"}, or {} to keep current)",
+      "type": "map",
+      "config_path": null,
+      "answer_path": "preferences.style",
+      "ask_when": "preferences.style is null or preferences.style.colors is null",
+      "remember_scope": "global",
+      "blocking": false,
+      "level": "thorough"
+    },
+
+    {
+      "id": "relink",
+      "stage": "timeline_build",
+      "text": "{facts.missing_paths_count} source file(s) are no longer where they were ingested (external drive unplugged or moved?). Reconnect the drive, or tell me the folder to search, then I'll run relink_media.py.",
+      "type": "text",
+      "config_path": null,
+      "answer_path": "stages.timeline.relink_search",
+      "ask_when": "facts.missing_paths_count is not null and facts.missing_paths_count > 0",
+      "remember_scope": "never",
+      "blocking": true,
+      "level": "minimal"
+    },
+    {
+      "id": "timeline_name",
+      "stage": "timeline_build",
+      "text": "Which Resolve timeline name should I use? (frame rate: {output.fps})",
+      "type": "text",
+      "config_path": "stages.timeline.name",
+      "remember_scope": "project",
+      "default": "main",
+      "blocking": false,
+      "level": "normal"
+    }
+  ]
+}
