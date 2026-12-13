@@ -27,12 +27,93 @@ uv sync
 
 Drop your raw footage into `01_raw/a_roll/` (plus optional `01_raw/b_roll/`, `01_raw/screen/`, `01_raw/music/`, and `01_raw/_support/script.md`).
 
-- **Agent-driven (recommended):** Ask `agy` *"Edit the video in `01_raw/a_roll/`"*. It activates the **`director`** skill and drives every stage automatically, pausing only for grouped questions and doubt review batches.
-- **Manual / stage-by-stage:** Follow the workflow below.
+- **Agentic workflow (recommended):** Open `agy` inside this repo folder and talk to it in plain English — it automatically loads `AGENTS.md` and the 14 workspace skills in `.agents/skills/*/SKILL.md`.
+- **Manual / CLI workflow:** Run the Python scripts directly (see [Manual / CLI Step-by-Step Workflow](#manual--cli-step-by-step-workflow) below).
 
 ---
 
-## Step-by-Step Workflow
+## Agentic Workflow Guide (Using `agy`)
+
+### How `agy` Accesses the Pipeline
+When you start `agy` from the `gosling` directory, `agy` automatically discovers:
+- **`AGENTS.md`** — global project rules (never touch `01_raw/`, never process audio, always validate JSON, queue doubts instead of guessing).
+- **`.agents/skills/<name>/SKILL.md`** — all 14 stage skills. You don't need to memorize scripts; `agy` reads each skill's description and loads the right skill based on your request (or you can name a skill explicitly, e.g. *"use the `edit-plan` skill"*).
+
+### Step-by-Step Conversation with `agy`
+
+#### 1. Start the edit (`director` → `project-init` → `doctor`)
+Open `agy` in this folder and prompt:
+> *"Edit the video in `01_raw/a_roll/`."*
+
+What `agy` does:
+- Activates the **`director`** skill, runs `doctor.py` and `status.py`, and calls `preflight.py project_init`.
+- Asks your unanswered brief questions in **one grouped message** (video type: talking-head/tutorial/cinematic, platform & target length, audience/goal, script?, language, autonomy mode).
+
+What you reply:
+> *"Talking-head for YouTube, ~8 minutes, English, no script, guided mode. Make YouTube + English my defaults for future projects."*
+
+`agy` saves answers to `project.json` (and global defaults to `~/.config/agentic-edit/preferences.json`) so it never asks them again.
+
+#### 2. Ingest & Transcribe (`ingest` → `transcribe`)
+`agy` scans `01_raw/`, builds 720p VideoToolbox proxies, and checks `preflight.py transcribe`:
+- If footage has VFR or mixed FPS, `agy` asks once before conforming.
+- Asks how many speakers & mic setup (e.g. *"Just one person"* → skips diarization; *"2+ on shared mic"* → enables conditional pyannote or 3-min probe).
+- Runs `mlx-whisper` (Apple Silicon) and queues any low-confidence stretches to `03_analysis/review/queue.json`.
+
+#### 3. Visual Analysis & Captions (`analyze` → `captions` → `broll-index`)
+- **`analyze` (Analyst):** Runs scene/silence detection and contact sheets, asks once if there is anything to avoid (private screens/logos), then visually inspects `03_analysis/<clip>.sheet_*.jpg` one clip at a time (or spawns parallel subagents on multi-clip projects) to write `03_analysis/<clip>.notes.json`.
+- **`captions` (Captions editor):** Asks for your glossary (brand/person spellings) and caption style (`SRT only`, `burned`, or `both`), cleans transcripts chunk-by-chunk, and exports validated `.srt` files.
+- **`broll-index` (optional):** Asks if you have B-roll to index; skips cleanly if not.
+
+#### 4. Rough Cut Planning (`edit-plan`)
+`agy` activates the **Editor** role using the matching profile (`talking_head.json`, `tutorial.json`, or `cinematic.json`):
+- Asks only profile-relevant questions (e.g., remove filler words? pull a stronger hook?).
+- Runs retake detection (and script alignment if `01_raw/_support/script.md` exists), edits in chunks via `transcript_view.py`, writes `05_edl/edl.json` strictly in clip IDs & word indexes, and runs `validate_edl.py --fix`.
+- Stops with a checkpoint summary: cut count, total duration vs target, hook choice, chapters, and doubt count.
+
+#### 5. Resolve Doubts in Batches (`review`)
+`agy` activates the **Reviewer** role, generates thumbnails (`03_analysis/review/<id>.jpg`), and presents up to 8 doubts at a time sorted by severity (`high` → `medium` → `low`), each with snippet, timecode, thumbnail path, and recommended option.
+
+What you can reply:
+- *"Accept all recommended"*
+- *"r001 b, r002 a, defer r004"*
+- *"Show me only high-severity items"*
+
+`agy` applies every decision to `edl.json`/glossary and re-validates.
+
+#### 6. Optional Motion Graphics (`graphics-plan` → `graphics-render`)
+Say *"Add lower thirds and chapter cards"* (or *"Skip graphics"*):
+- **`graphics-plan` (Motion designer):** Asks once for speaker names/titles (saved to `project.json → people`), plans `05_edl/graphics.json`, and checks for text overflow or overlap with on-screen text.
+- **`graphics-render`:** Renders overlays in parallel via the HyperFrames CLI into `07_exports/graphics/`.
+
+#### 7. Build & Import to DaVinci Resolve (`timeline-build`)
+Once zero high-severity review items remain, `agy` checks media paths, builds `06_timeline/main.otio`, `main.fcpxml`, `markers.edl`, `subtitles.srt`, and writes `06_timeline/IMPORT.md`. Follow `IMPORT.md` to import into DaVinci Resolve Free (all originals linked, audio untouched).
+
+#### 8. Revise or Repurpose (`revise` / `project-init --fork`)
+After watching the rough cut in Resolve, just tell `agy` what to change:
+- *"The intro is too slow — tighten the first 30 seconds and cut the second story."* → activates **`revise`**, backs up the old EDL to `05_edl/history/`, shows the diff, and re-runs only stale downstream stages.
+- *"I made manual trims in Resolve and exported to `06_timeline/roundtrip/` — sync them and keep my edits locked."* → runs `timeline_sync.py`.
+- *"Turn this into a 60-second 9:16 vertical short."* → forks the project reusing proxies, transcripts, and analysis, and re-runs `edit-plan` only.
+
+### Autonomy Modes (Control How Often `agy` Stops)
+| Mode | How it feels | When to use |
+|---|---|---|
+| `guided` | Stops at every stage checkpoint and asks all unanswered questions | Your first project |
+| `batch` | Runs stages continuously; stops only for blocking questions & review batches | Everyday editing |
+| `express` | Uses recommended defaults, queues all doubts, stops once at the end for a single review | Fast rough cuts |
+
+Switch anytime by telling `agy`: *"Switch autonomy mode to `batch`."*
+
+### Handy `agy` Prompts
+- *"Check project status"* → runs `status.py` and shows stale/next stages & open doubts
+- *"Run doctor and test HyperFrames alpha"* → runs `doctor` skill (`--test-hyperframes`)
+- *"Only generate captions and SRT for this video"* → `director` runs minimal chain (`ingest` → `transcribe` → `captions`)
+- *"Resume where we left off"* → idempotent resume after a crash or closed laptop
+- *"I added two new B-roll clips to `01_raw/b_roll/`"* → ingests only new files and marks downstream stages stale
+
+---
+
+## Manual / CLI Step-by-Step Workflow
 
 ### Step 0 — Project Init & Brief
 Scaffold folders/config, check macOS dependencies, and answer the brief questions once (saved to `project.json`):
