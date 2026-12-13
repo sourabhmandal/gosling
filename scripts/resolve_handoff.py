@@ -60,6 +60,7 @@ def main(args):
         "   - Leave **Automatically import source clips into media pool** checked (links directly to originals in `01_raw/`).",
         "   - Uncheck **Use sizing information** unless you want Resolve to rescale clips.",
         "3. Click **OK**.",
+        f"4. **If Resolve prompts _\"clips were not yet found\"_:** click **Yes** and select the project folder (`{root}`) so it scans both `01_raw/` and `07_exports/graphics/` (or add `{root}` under **DaVinci Resolve → Preferences → Media Storage** first, or import `{alt or preferred}`).",
         "",
     ]
 

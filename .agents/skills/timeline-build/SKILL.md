@@ -29,8 +29,13 @@ Assemble the multi-track timeline pointing strictly at **original media** (never
 - `A2 Music` — music tracks placed **as-is, zero processing**
 - Plus `06_timeline/subtitles.srt`, `06_timeline/markers.edl`, `06_timeline/timeline_report.json`, and `06_timeline/IMPORT.md`
 
+## Resolve Path Compatibility Rules (`build_otio.py`)
+- **OTIO (`.otio`) `target_url` MUST be a plain absolute POSIX path** (`str(path.resolve())`, no `file://` prefix and no `%20` percent-encoding) with `ExternalReference.name = path.name`. DaVinci Resolve's `.otio` importer fails to locate clips (`N out of N clips not yet found`) when `target_url` uses percent-encoded `file://` URIs on paths containing spaces.
+- **FCPXML (`.fcpxml`) `src` MUST use RFC-3986 `file://` URIs** (`Path(url).as_uri()`). `build_otio.py` clones the timeline and converts `ExternalReference.target_url` to `file://` URIs only for the `fcpx_xml` adapter.
+- If a user still sees *"clips were not yet found"* in Resolve after rebuilding with plain POSIX paths, instruct them to click **Yes** on Resolve's search-folder prompt and select the project root folder (covering `01_raw/` and `07_exports/graphics/`), or add the project folder under **Preferences → Media Storage**.
+
 ## Procedure
 1. Check `scripts/relink_media.py --json` and `scripts/preflight.py timeline_build --json`.
 2. Run `uv run python scripts/build_otio.py --json`.
-3. Run `uv run python scripts/resolve_handoff.py --json` to write `06_timeline/IMPORT.md` with exact Resolve Free Project Settings (fps & resolution FIRST, before `File → Import → Timeline`), SRT steps, and any chroma-key graphics notes.
+3. Run `uv run python scripts/resolve_handoff.py --json` to write `06_timeline/IMPORT.md` with exact Resolve Free Project Settings (fps & resolution FIRST, before `File → Import → Timeline`), SRT steps, media-search relink fallback, and any chroma-key graphics notes.
 4. Present `06_timeline/IMPORT.md` summary to the user.

@@ -38,10 +38,15 @@ def _tr(start_f: int, dur_f: int, rate: float) -> TimeRange:
 
 
 def _ext_ref(path: Path, avail_frames: int, rate: float) -> otio.schema.ExternalReference:
-    return otio.schema.ExternalReference(
-        target_url=path.resolve().as_uri(),
+    resolved = path.resolve()
+    # DaVinci Resolve's OTIO importer expects plain POSIX paths (not percent-encoded file:// URIs)
+    # when directories or filenames contain spaces.
+    ref = otio.schema.ExternalReference(
+        target_url=str(resolved),
         available_range=_tr(0, max(1, avail_frames), rate),
     )
+    ref.name = resolved.name
+    return ref
 
 
 def _write_markers_edl(markers: list[dict], fps, start_hours: int, title: str, dst: Path) -> None:
@@ -323,7 +328,12 @@ def main(args):
     if "fcpxml" in formats:
         fcpxml_path = P.timeline / "main.fcpxml"
         try:
-            otio.adapters.write_to_file(tl, str(fcpxml_path), adapter_name="fcpx_xml")
+            tl_fcpx = tl.deepcopy()
+            for clip in tl_fcpx.find_clips():
+                ref = clip.media_reference
+                if isinstance(ref, otio.schema.ExternalReference) and ref.target_url and not ref.target_url.startswith("file://"):
+                    ref.target_url = Path(ref.target_url).as_uri()
+            otio.adapters.write_to_file(tl_fcpx, str(fcpxml_path), adapter_name="fcpx_xml")
             written.append(str(fcpxml_path.relative_to(root)))
         except Exception as e:
             lg.warning("fcpx_xml adapter failed (%s); falling back to fcp_xml", e)
