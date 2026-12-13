@@ -18,4 +18,5 @@ def probe(path):
                     nb_frames=int(v.get("nb_frames") or round(info["duration_s"] * float(fr))))
     if a:
         info["sample_rate"] = int(a["sample_rate"])
+        info["channels"] = int(a.get("channels", 2))
     return info

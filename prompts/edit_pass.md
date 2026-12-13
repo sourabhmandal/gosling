@@ -18,6 +18,7 @@ Style notes: {STYLE}
    at_word MUST be a word that survives in a cut. Give a `reason`.
 7. Chapters: one per major topic shift, short titles (<= 5 words). Graphics: only for names, numbers, key terms.
 8. Do not invent word indices. Do not paraphrase. If unsure, keep the material.
+9. Split a cut wherever a `<pause ...>` longer than 0.6 s occurs inside it for tighter pacing.
 
 ## Output
 ONLY one JSON object matching scripts/edl.schema.json. No prose, no code fences.

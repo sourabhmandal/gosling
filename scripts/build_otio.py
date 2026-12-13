@@ -44,7 +44,9 @@ for c in R["cuts"]:
     name = f"{c['src']} #{c['idx']}"
     meta = {"edl": {"text": c["text"], "note": c["note"], "src_words": [c["in_word"], c["out_word"]]}}
     for track in (v1, a1):
-        clip = otio.schema.Clip(name=name, media_reference=media(c["src"]),
+        # distinct names: the FCP7 XML writer merges same-name clips into empty stubs (silent audio)
+        cname = name if track is v1 else name + " (A)"
+        clip = otio.schema.Clip(name=cname, media_reference=media(c["src"]),
                                 source_range=tr(c["src_in_f"], c["dur_f"]), metadata=meta)
         track.append(clip)
 
@@ -78,6 +80,39 @@ for adapter, ext in outputs.items():
         print(f"wrote {base+ext}")
     except Exception as e:                          # one bad adapter must not kill the rest
         print(f"!! {adapter} failed: {type(e).__name__}: {e}")
+
+# --- Post-process the FCP7 XML: OTIO's writer leaves audio details empty, and Resolve then imports silence
+import xml.etree.ElementTree as ET
+def fix_xml(path):
+    tree = ET.parse(path); root = tree.getroot()
+    by_url = {p["path"]: p for p in _probe.values()}
+    for f in root.iter("file"):
+        url = f.findtext("pathurl")
+        if not url: continue
+        p = by_url.get(url.replace("file://", ""))
+        m = f.find("media")
+        if p is None or m is None: continue
+        v, au = m.find("video"), m.find("audio")
+        if v is not None and p["has_video"] and len(v) == 0:
+            sc = ET.SubElement(v, "samplecharacteristics")
+            ET.SubElement(sc, "width").text = str(p["width"]); ET.SubElement(sc, "height").text = str(p["height"])
+        if au is not None and p["has_audio"] and len(au) == 0:
+            sc = ET.SubElement(au, "samplecharacteristics")
+            ET.SubElement(sc, "depth").text = "16"; ET.SubElement(sc, "samplerate").text = str(p["sample_rate"])
+            ET.SubElement(au, "channelcount").text = str(p["channels"])
+        elif au is not None and not p["has_audio"]:
+            m.remove(au)
+    for track in root.iter("audio"):                 # sequence-level <audio><track>...
+        for i, tr_el in enumerate(track.findall("track"), 1):
+            for ci in tr_el.findall("clipitem"):
+                if ci.find("sourcetrack") is None:
+                    st = ET.Element("sourcetrack")
+                    ET.SubElement(st, "mediatype").text = "audio"
+                    ET.SubElement(st, "trackindex").text = "1"
+                    kids = list(ci); idx = next((k for k, e in enumerate(kids) if e.tag == "file"), len(kids) - 1)
+                    ci.insert(idx + 1, st)
+    ET.indent(tree); tree.write(path, encoding="UTF-8", xml_declaration=True)
+if os.path.exists(base + ".xml"): fix_xml(base + ".xml")
 
 # --- Self-check: reload and assert before you ever open Resolve
 chk = otio.adapters.read_from_file(base + ".otio")

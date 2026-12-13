@@ -1,0 +1,395 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE fcpxml>
+
+<fcpxml version="1.8">
+    <resources>
+        <format id="r1" frameDuration="1/60s" name="FFVideoFormat1280x720p60.0"/>
+        <asset name="A001 #0" src="file:///Users/sourabhmandal/Personal%20Project/gosling/01_raw/tareno-media.mp4" format="r1" id="r2" duration="11009/30s" start="0s" hasAudio="1" hasVideo="1"/>
+    </resources>
+    <asset-clip name="A001 #0" format="r1" ref="r2" duration="11009/30s"/>
+    <asset-clip name="A001 #1" format="r1" ref="r2" duration="11009/30s"/>
+    <asset-clip name="A001 #2" format="r1" ref="r2" duration="11009/30s"/>
+    <asset-clip name="A001 #3" format="r1" ref="r2" duration="11009/30s"/>
+    <asset-clip name="A001 #4" format="r1" ref="r2" duration="11009/30s"/>
+    <asset-clip name="A001 #5" format="r1" ref="r2" duration="11009/30s"/>
+    <asset-clip name="A001 #6" format="r1" ref="r2" duration="11009/30s"/>
+    <asset-clip name="A001 #7" format="r1" ref="r2" duration="11009/30s"/>
+    <asset-clip name="A001 #8" format="r1" ref="r2" duration="11009/30s"/>
+    <asset-clip name="A001 #9" format="r1" ref="r2" duration="11009/30s"/>
+    <asset-clip name="A001 #10" format="r1" ref="r2" duration="11009/30s"/>
+    <asset-clip name="A001 #11" format="r1" ref="r2" duration="11009/30s"/>
+    <asset-clip name="A001 #12" format="r1" ref="r2" duration="11009/30s"/>
+    <asset-clip name="A001 #13" format="r1" ref="r2" duration="11009/30s"/>
+    <asset-clip name="A001 #14" format="r1" ref="r2" duration="11009/30s"/>
+    <asset-clip name="A001 #15" format="r1" ref="r2" duration="11009/30s"/>
+    <asset-clip name="A001 #16" format="r1" ref="r2" duration="11009/30s"/>
+    <asset-clip name="A001 #17" format="r1" ref="r2" duration="11009/30s"/>
+    <asset-clip name="A001 #18" format="r1" ref="r2" duration="11009/30s"/>
+    <asset-clip name="A001 #19" format="r1" ref="r2" duration="11009/30s"/>
+    <asset-clip name="A001 #20" format="r1" ref="r2" duration="11009/30s"/>
+    <asset-clip name="A001 #21" format="r1" ref="r2" duration="11009/30s"/>
+    <asset-clip name="A001 #22" format="r1" ref="r2" duration="11009/30s"/>
+    <asset-clip name="A001 #23" format="r1" ref="r2" duration="11009/30s"/>
+    <asset-clip name="A001 #24" format="r1" ref="r2" duration="11009/30s"/>
+    <asset-clip name="A001 #25" format="r1" ref="r2" duration="11009/30s"/>
+    <asset-clip name="A001 #26" format="r1" ref="r2" duration="11009/30s"/>
+    <asset-clip name="A001 #27" format="r1" ref="r2" duration="11009/30s"/>
+    <asset-clip name="A001 #28" format="r1" ref="r2" duration="11009/30s"/>
+    <asset-clip name="A001 #29" format="r1" ref="r2" duration="11009/30s"/>
+    <asset-clip name="A001 #30" format="r1" ref="r2" duration="11009/30s"/>
+    <asset-clip name="A001 #31" format="r1" ref="r2" duration="11009/30s"/>
+    <asset-clip name="A001 #32" format="r1" ref="r2" duration="11009/30s"/>
+    <asset-clip name="A001 #33" format="r1" ref="r2" duration="11009/30s"/>
+    <asset-clip name="A001 #34" format="r1" ref="r2" duration="11009/30s"/>
+    <asset-clip name="A001 #35" format="r1" ref="r2" duration="11009/30s"/>
+    <asset-clip name="A001 #36" format="r1" ref="r2" duration="11009/30s"/>
+    <asset-clip name="A001 #37" format="r1" ref="r2" duration="11009/30s"/>
+    <asset-clip name="A001 #0 (A)" format="r1" ref="r2" duration="11009/30s"/>
+    <asset-clip name="A001 #1 (A)" format="r1" ref="r2" duration="11009/30s"/>
+    <asset-clip name="A001 #2 (A)" format="r1" ref="r2" duration="11009/30s"/>
+    <asset-clip name="A001 #3 (A)" format="r1" ref="r2" duration="11009/30s"/>
+    <asset-clip name="A001 #4 (A)" format="r1" ref="r2" duration="11009/30s"/>
+    <asset-clip name="A001 #5 (A)" format="r1" ref="r2" duration="11009/30s"/>
+    <asset-clip name="A001 #6 (A)" format="r1" ref="r2" duration="11009/30s"/>
+    <asset-clip name="A001 #7 (A)" format="r1" ref="r2" duration="11009/30s"/>
+    <asset-clip name="A001 #8 (A)" format="r1" ref="r2" duration="11009/30s"/>
+    <asset-clip name="A001 #9 (A)" format="r1" ref="r2" duration="11009/30s"/>
+    <asset-clip name="A001 #10 (A)" format="r1" ref="r2" duration="11009/30s"/>
+    <asset-clip name="A001 #11 (A)" format="r1" ref="r2" duration="11009/30s"/>
+    <asset-clip name="A001 #12 (A)" format="r1" ref="r2" duration="11009/30s"/>
+    <asset-clip name="A001 #13 (A)" format="r1" ref="r2" duration="11009/30s"/>
+    <asset-clip name="A001 #14 (A)" format="r1" ref="r2" duration="11009/30s"/>
+    <asset-clip name="A001 #15 (A)" format="r1" ref="r2" duration="11009/30s"/>
+    <asset-clip name="A001 #16 (A)" format="r1" ref="r2" duration="11009/30s"/>
+    <asset-clip name="A001 #17 (A)" format="r1" ref="r2" duration="11009/30s"/>
+    <asset-clip name="A001 #18 (A)" format="r1" ref="r2" duration="11009/30s"/>
+    <asset-clip name="A001 #19 (A)" format="r1" ref="r2" duration="11009/30s"/>
+    <asset-clip name="A001 #20 (A)" format="r1" ref="r2" duration="11009/30s"/>
+    <asset-clip name="A001 #21 (A)" format="r1" ref="r2" duration="11009/30s"/>
+    <asset-clip name="A001 #22 (A)" format="r1" ref="r2" duration="11009/30s"/>
+    <asset-clip name="A001 #23 (A)" format="r1" ref="r2" duration="11009/30s"/>
+    <asset-clip name="A001 #24 (A)" format="r1" ref="r2" duration="11009/30s"/>
+    <asset-clip name="A001 #25 (A)" format="r1" ref="r2" duration="11009/30s"/>
+    <asset-clip name="A001 #26 (A)" format="r1" ref="r2" duration="11009/30s"/>
+    <asset-clip name="A001 #27 (A)" format="r1" ref="r2" duration="11009/30s"/>
+    <asset-clip name="A001 #28 (A)" format="r1" ref="r2" duration="11009/30s"/>
+    <asset-clip name="A001 #29 (A)" format="r1" ref="r2" duration="11009/30s"/>
+    <asset-clip name="A001 #30 (A)" format="r1" ref="r2" duration="11009/30s"/>
+    <asset-clip name="A001 #31 (A)" format="r1" ref="r2" duration="11009/30s"/>
+    <asset-clip name="A001 #32 (A)" format="r1" ref="r2" duration="11009/30s"/>
+    <asset-clip name="A001 #33 (A)" format="r1" ref="r2" duration="11009/30s"/>
+    <asset-clip name="A001 #34 (A)" format="r1" ref="r2" duration="11009/30s"/>
+    <asset-clip name="A001 #35 (A)" format="r1" ref="r2" duration="11009/30s"/>
+    <asset-clip name="A001 #36 (A)" format="r1" ref="r2" duration="11009/30s"/>
+    <asset-clip name="A001 #37 (A)" format="r1" ref="r2" duration="11009/30s"/>
+    <project name="7 Free GitHub Repos That Upgrade Claude Code Animations" uid="">
+        <sequence duration="1329/4s" format="r1">
+            <spine>
+                <clip name="A001 #0" offset="0s" duration="299/60s">
+                    <video offset="0s" ref="r2" duration="11009/30s"/>
+                    <clip name="A001 #0 (A)" offset="0s" duration="299/60s" lane="-1">
+                        <gap name="Gap" offset="0s" duration="11009/30s">
+                            <audio offset="0s" ref="r2" duration="11009/30s" lane="-1"/>
+                        </gap>
+                    </clip>
+                </clip>
+                <clip name="A001 #1" offset="299/60s" duration="281/60s" start="181/30s">
+                    <video offset="0s" ref="r2" duration="11009/30s"/>
+                    <clip name="A001 #1 (A)" offset="181/30s" duration="281/60s" start="181/30s" lane="-1">
+                        <gap name="Gap" offset="0s" duration="11009/30s">
+                            <audio offset="0s" ref="r2" duration="11009/30s" lane="-1"/>
+                        </gap>
+                    </clip>
+                </clip>
+                <clip name="A001 #2" offset="29/3s" duration="87/20s" start="169/15s">
+                    <video offset="0s" ref="r2" duration="11009/30s"/>
+                    <clip name="A001 #2 (A)" offset="169/15s" duration="87/20s" start="169/15s" lane="-1">
+                        <gap name="Gap" offset="0s" duration="11009/30s">
+                            <audio offset="0s" ref="r2" duration="11009/30s" lane="-1"/>
+                        </gap>
+                    </clip>
+                </clip>
+                <clip name="A001 #3" offset="841/60s" duration="1/1s" start="248/15s">
+                    <video offset="0s" ref="r2" duration="11009/30s"/>
+                    <clip name="A001 #3 (A)" offset="248/15s" duration="1/1s" start="248/15s" lane="-1">
+                        <gap name="Gap" offset="0s" duration="11009/30s">
+                            <audio offset="0s" ref="r2" duration="11009/30s" lane="-1"/>
+                        </gap>
+                    </clip>
+                </clip>
+                <clip name="A001 #4" offset="901/60s" duration="1351/60s" start="189/10s">
+                    <video offset="0s" ref="r2" duration="11009/30s"/>
+                    <clip name="A001 #4 (A)" offset="189/10s" duration="1351/60s" start="189/10s" lane="-1">
+                        <gap name="Gap" offset="0s" duration="11009/30s">
+                            <audio offset="0s" ref="r2" duration="11009/30s" lane="-1"/>
+                        </gap>
+                    </clip>
+                </clip>
+                <clip name="A001 #5" offset="563/15s" duration="127/60s" start="643/15s">
+                    <video offset="0s" ref="r2" duration="11009/30s"/>
+                    <clip name="A001 #5 (A)" offset="643/15s" duration="127/60s" start="643/15s" lane="-1">
+                        <gap name="Gap" offset="0s" duration="11009/30s">
+                            <audio offset="0s" ref="r2" duration="11009/30s" lane="-1"/>
+                        </gap>
+                    </clip>
+                </clip>
+                <clip name="A001 #6" offset="793/20s" duration="313/20s" start="1369/30s">
+                    <video offset="0s" ref="r2" duration="11009/30s"/>
+                    <clip name="A001 #6 (A)" offset="1369/30s" duration="313/20s" start="1369/30s" lane="-1">
+                        <gap name="Gap" offset="0s" duration="11009/30s">
+                            <audio offset="0s" ref="r2" duration="11009/30s" lane="-1"/>
+                        </gap>
+                    </clip>
+                </clip>
+                <clip name="A001 #7" offset="553/10s" duration="343/60s" start="3709/60s">
+                    <video offset="0s" ref="r2" duration="11009/30s"/>
+                    <clip name="A001 #7 (A)" offset="3709/60s" duration="343/60s" start="3709/60s" lane="-1">
+                        <gap name="Gap" offset="0s" duration="11009/30s">
+                            <audio offset="0s" ref="r2" duration="11009/30s" lane="-1"/>
+                        </gap>
+                    </clip>
+                </clip>
+                <clip name="A001 #8" offset="3661/60s" duration="79/20s" start="1377/20s">
+                    <video offset="0s" ref="r2" duration="11009/30s"/>
+                    <clip name="A001 #8 (A)" offset="1377/20s" duration="79/20s" start="1377/20s" lane="-1">
+                        <gap name="Gap" offset="0s" duration="11009/30s">
+                            <audio offset="0s" ref="r2" duration="11009/30s" lane="-1"/>
+                        </gap>
+                    </clip>
+                </clip>
+                <clip name="A001 #9" offset="1949/30s" duration="269/20s" start="4411/60s">
+                    <video offset="0s" ref="r2" duration="11009/30s"/>
+                    <clip name="A001 #9 (A)" offset="4411/60s" duration="269/20s" start="4411/60s" lane="-1">
+                        <gap name="Gap" offset="0s" duration="11009/30s">
+                            <audio offset="0s" ref="r2" duration="11009/30s" lane="-1"/>
+                        </gap>
+                    </clip>
+                </clip>
+                <clip name="A001 #10" offset="941/12s" duration="27/4s" start="2659/30s">
+                    <video offset="0s" ref="r2" duration="11009/30s"/>
+                    <clip name="A001 #10 (A)" offset="2659/30s" duration="27/4s" start="2659/30s" lane="-1">
+                        <gap name="Gap" offset="0s" duration="11009/30s">
+                            <audio offset="0s" ref="r2" duration="11009/30s" lane="-1"/>
+                        </gap>
+                    </clip>
+                </clip>
+                <clip name="A001 #11" offset="511/6s" duration="25/6s" start="961/10s">
+                    <video offset="0s" ref="r2" duration="11009/30s"/>
+                    <clip name="A001 #11 (A)" offset="961/10s" duration="25/6s" start="961/10s" lane="-1">
+                        <gap name="Gap" offset="0s" duration="11009/30s">
+                            <audio offset="0s" ref="r2" duration="11009/30s" lane="-1"/>
+                        </gap>
+                    </clip>
+                </clip>
+                <clip name="A001 #12" offset="268/3s" duration="19/5s" start="605/6s">
+                    <video offset="0s" ref="r2" duration="11009/30s"/>
+                    <clip name="A001 #12 (A)" offset="605/6s" duration="19/5s" start="605/6s" lane="-1">
+                        <gap name="Gap" offset="0s" duration="11009/30s">
+                            <audio offset="0s" ref="r2" duration="11009/30s" lane="-1"/>
+                        </gap>
+                    </clip>
+                </clip>
+                <clip name="A001 #13" offset="1397/15s" duration="65/2s" start="6341/60s">
+                    <video offset="0s" ref="r2" duration="11009/30s"/>
+                    <clip name="A001 #13 (A)" offset="6341/60s" duration="65/2s" start="6341/60s" lane="-1">
+                        <gap name="Gap" offset="0s" duration="11009/30s">
+                            <audio offset="0s" ref="r2" duration="11009/30s" lane="-1"/>
+                        </gap>
+                    </clip>
+                </clip>
+                <clip name="A001 #14" offset="3769/30s" duration="115/12s" start="139s">
+                    <video offset="0s" ref="r2" duration="11009/30s"/>
+                    <clip name="A001 #14 (A)" offset="139s" duration="115/12s" start="139s" lane="-1">
+                        <gap name="Gap" offset="0s" duration="11009/30s">
+                            <audio offset="0s" ref="r2" duration="11009/30s" lane="-1"/>
+                        </gap>
+                    </clip>
+                </clip>
+                <clip name="A001 #15" offset="8113/60s" duration="211/60s" start="2239/15s">
+                    <video offset="0s" ref="r2" duration="11009/30s"/>
+                    <clip name="A001 #15 (A)" offset="2239/15s" duration="211/60s" start="2239/15s" lane="-1">
+                        <gap name="Gap" offset="0s" duration="11009/30s">
+                            <audio offset="0s" ref="r2" duration="11009/30s" lane="-1"/>
+                        </gap>
+                    </clip>
+                </clip>
+                <clip name="A001 #16" offset="2081/15s" duration="809/60s" start="460/3s">
+                    <video offset="0s" ref="r2" duration="11009/30s"/>
+                    <clip name="A001 #16 (A)" offset="460/3s" duration="809/60s" start="460/3s" lane="-1">
+                        <gap name="Gap" offset="0s" duration="11009/30s">
+                            <audio offset="0s" ref="r2" duration="11009/30s" lane="-1"/>
+                        </gap>
+                    </clip>
+                </clip>
+                <clip name="A001 #17" offset="9133/60s" duration="347/60s" start="1679/10s">
+                    <video offset="0s" ref="r2" duration="11009/30s"/>
+                    <clip name="A001 #17 (A)" offset="1679/10s" duration="347/60s" start="1679/10s" lane="-1">
+                        <gap name="Gap" offset="0s" duration="11009/30s">
+                            <audio offset="0s" ref="r2" duration="11009/30s" lane="-1"/>
+                        </gap>
+                    </clip>
+                </clip>
+                <clip name="A001 #18" offset="158s" duration="463/60s" start="524/3s">
+                    <video offset="0s" ref="r2" duration="11009/30s"/>
+                    <clip name="A001 #18 (A)" offset="524/3s" duration="463/60s" start="524/3s" lane="-1">
+                        <gap name="Gap" offset="0s" duration="11009/30s">
+                            <audio offset="0s" ref="r2" duration="11009/30s" lane="-1"/>
+                        </gap>
+                    </clip>
+                </clip>
+                <clip name="A001 #19" offset="9943/60s" duration="44/15s" start="5491/30s">
+                    <video offset="0s" ref="r2" duration="11009/30s"/>
+                    <clip name="A001 #19 (A)" offset="5491/30s" duration="44/15s" start="5491/30s" lane="-1">
+                        <gap name="Gap" offset="0s" duration="11009/30s">
+                            <audio offset="0s" ref="r2" duration="11009/30s" lane="-1"/>
+                        </gap>
+                    </clip>
+                </clip>
+                <clip name="A001 #20" offset="3373/20s" duration="121/60s" start="11197/60s">
+                    <video offset="0s" ref="r2" duration="11009/30s"/>
+                    <clip name="A001 #20 (A)" offset="11197/60s" duration="121/60s" start="11197/60s" lane="-1">
+                        <gap name="Gap" offset="0s" duration="11009/30s">
+                            <audio offset="0s" ref="r2" duration="11009/30s" lane="-1"/>
+                        </gap>
+                    </clip>
+                </clip>
+                <clip name="A001 #21" offset="512/3s" duration="323/60s" start="11369/60s">
+                    <video offset="0s" ref="r2" duration="11009/30s"/>
+                    <clip name="A001 #21 (A)" offset="11369/60s" duration="323/60s" start="11369/60s" lane="-1">
+                        <gap name="Gap" offset="0s" duration="11009/30s">
+                            <audio offset="0s" ref="r2" duration="11009/30s" lane="-1"/>
+                        </gap>
+                    </clip>
+                </clip>
+                <clip name="A001 #22" offset="3521/20s" duration="86/5s" start="5887/30s">
+                    <video offset="0s" ref="r2" duration="11009/30s"/>
+                    <clip name="A001 #22 (A)" offset="5887/30s" duration="86/5s" start="5887/30s" lane="-1">
+                        <gap name="Gap" offset="0s" duration="11009/30s">
+                            <audio offset="0s" ref="r2" duration="11009/30s" lane="-1"/>
+                        </gap>
+                    </clip>
+                </clip>
+                <clip name="A001 #23" offset="773/4s" duration="44/5s" start="12899/60s">
+                    <video offset="0s" ref="r2" duration="11009/30s"/>
+                    <clip name="A001 #23 (A)" offset="12899/60s" duration="44/5s" start="12899/60s" lane="-1">
+                        <gap name="Gap" offset="0s" duration="11009/30s">
+                            <audio offset="0s" ref="r2" duration="11009/30s" lane="-1"/>
+                        </gap>
+                    </clip>
+                </clip>
+                <clip name="A001 #24" offset="4041/20s" duration="197/30s" start="6737/30s">
+                    <video offset="0s" ref="r2" duration="11009/30s"/>
+                    <clip name="A001 #24 (A)" offset="6737/30s" duration="197/30s" start="6737/30s" lane="-1">
+                        <gap name="Gap" offset="0s" duration="11009/30s">
+                            <audio offset="0s" ref="r2" duration="11009/30s" lane="-1"/>
+                        </gap>
+                    </clip>
+                </clip>
+                <clip name="A001 #25" offset="12517/60s" duration="457/30s" start="6977/30s">
+                    <video offset="0s" ref="r2" duration="11009/30s"/>
+                    <clip name="A001 #25 (A)" offset="6977/30s" duration="457/30s" start="6977/30s" lane="-1">
+                        <gap name="Gap" offset="0s" duration="11009/30s">
+                            <audio offset="0s" ref="r2" duration="11009/30s" lane="-1"/>
+                        </gap>
+                    </clip>
+                </clip>
+                <clip name="A001 #26" offset="4477/20s" duration="31/5s" start="14909/60s">
+                    <video offset="0s" ref="r2" duration="11009/30s"/>
+                    <clip name="A001 #26 (A)" offset="14909/60s" duration="31/5s" start="14909/60s" lane="-1">
+                        <gap name="Gap" offset="0s" duration="11009/30s">
+                            <audio offset="0s" ref="r2" duration="11009/30s" lane="-1"/>
+                        </gap>
+                    </clip>
+                </clip>
+                <clip name="A001 #27" offset="4601/20s" duration="61/6s" start="7663/30s">
+                    <video offset="0s" ref="r2" duration="11009/30s"/>
+                    <clip name="A001 #27 (A)" offset="7663/30s" duration="61/6s" start="7663/30s" lane="-1">
+                        <gap name="Gap" offset="0s" duration="11009/30s">
+                            <audio offset="0s" ref="r2" duration="11009/30s" lane="-1"/>
+                        </gap>
+                    </clip>
+                </clip>
+                <clip name="A001 #28" offset="14413/60s" duration="337/30s" start="3994/15s">
+                    <video offset="0s" ref="r2" duration="11009/30s"/>
+                    <clip name="A001 #28 (A)" offset="3994/15s" duration="337/30s" start="3994/15s" lane="-1">
+                        <gap name="Gap" offset="0s" duration="11009/30s">
+                            <audio offset="0s" ref="r2" duration="11009/30s" lane="-1"/>
+                        </gap>
+                    </clip>
+                </clip>
+                <clip name="A001 #29" offset="5029/20s" duration="2083/60s" start="4174/15s">
+                    <video offset="0s" ref="r2" duration="11009/30s"/>
+                    <clip name="A001 #29 (A)" offset="4174/15s" duration="2083/60s" start="4174/15s" lane="-1">
+                        <gap name="Gap" offset="0s" duration="11009/30s">
+                            <audio offset="0s" ref="r2" duration="11009/30s" lane="-1"/>
+                        </gap>
+                    </clip>
+                </clip>
+                <clip name="A001 #30" offset="1717/6s" duration="11/6s" start="4709/15s">
+                    <video offset="0s" ref="r2" duration="11009/30s"/>
+                    <clip name="A001 #30 (A)" offset="4709/15s" duration="11/6s" start="4709/15s" lane="-1">
+                        <gap name="Gap" offset="0s" duration="11009/30s">
+                            <audio offset="0s" ref="r2" duration="11009/30s" lane="-1"/>
+                        </gap>
+                    </clip>
+                </clip>
+                <clip name="A001 #31" offset="288s" duration="17/10s" start="4747/15s">
+                    <video offset="0s" ref="r2" duration="11009/30s"/>
+                    <clip name="A001 #31 (A)" offset="4747/15s" duration="17/10s" start="4747/15s" lane="-1">
+                        <gap name="Gap" offset="0s" duration="11009/30s">
+                            <audio offset="0s" ref="r2" duration="11009/30s" lane="-1"/>
+                        </gap>
+                    </clip>
+                </clip>
+                <clip name="A001 #32" offset="2897/10s" duration="25/6s" start="3191/10s">
+                    <video offset="0s" ref="r2" duration="11009/30s"/>
+                    <clip name="A001 #32 (A)" offset="3191/10s" duration="25/6s" start="3191/10s" lane="-1">
+                        <gap name="Gap" offset="0s" duration="11009/30s">
+                            <audio offset="0s" ref="r2" duration="11009/30s" lane="-1"/>
+                        </gap>
+                    </clip>
+                </clip>
+                <clip name="A001 #33" offset="4408/15s" duration="1487/60s" start="9727/30s">
+                    <video offset="0s" ref="r2" duration="11009/30s"/>
+                    <clip name="A001 #33 (A)" offset="9727/30s" duration="1487/60s" start="9727/30s" lane="-1">
+                        <gap name="Gap" offset="0s" duration="11009/30s">
+                            <audio offset="0s" ref="r2" duration="11009/30s" lane="-1"/>
+                        </gap>
+                    </clip>
+                </clip>
+                <clip name="A001 #34" offset="6373/20s" duration="32/15s" start="10501/30s">
+                    <video offset="0s" ref="r2" duration="11009/30s"/>
+                    <clip name="A001 #34 (A)" offset="10501/30s" duration="32/15s" start="10501/30s" lane="-1">
+                        <gap name="Gap" offset="0s" duration="11009/30s">
+                            <audio offset="0s" ref="r2" duration="11009/30s" lane="-1"/>
+                        </gap>
+                    </clip>
+                </clip>
+                <clip name="A001 #35" offset="19247/60s" duration="11/2s" start="3529/10s">
+                    <video offset="0s" ref="r2" duration="11009/30s"/>
+                    <clip name="A001 #35 (A)" offset="3529/10s" duration="11/2s" start="3529/10s" lane="-1">
+                        <gap name="Gap" offset="0s" duration="11009/30s">
+                            <audio offset="0s" ref="r2" duration="11009/30s" lane="-1"/>
+                        </gap>
+                    </clip>
+                </clip>
+                <clip name="A001 #36" offset="19577/60s" duration="24/5s" start="21553/60s">
+                    <video offset="0s" ref="r2" duration="11009/30s"/>
+                    <clip name="A001 #36 (A)" offset="21553/60s" duration="24/5s" start="21553/60s" lane="-1">
+                        <gap name="Gap" offset="0s" duration="11009/30s">
+                            <audio offset="0s" ref="r2" duration="11009/30s" lane="-1"/>
+                        </gap>
+                    </clip>
+                </clip>
+                <clip name="A001 #37" offset="3973/12s" duration="7/6s" start="5474/15s">
+                    <video offset="0s" ref="r2" duration="11009/30s"/>
+                    <clip name="A001 #37 (A)" offset="5474/15s" duration="7/6s" start="5474/15s" lane="-1">
+                        <gap name="Gap" offset="0s" duration="11009/30s">
+                            <audio offset="0s" ref="r2" duration="11009/30s" lane="-1"/>
+                        </gap>
+                    </clip>
+                </clip>
+            </spine>
+        </sequence>
+    </project>
+</fcpxml>
