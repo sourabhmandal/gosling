@@ -23,12 +23,23 @@ from lib import cli, config as C, data as D, io_atomic, log, media, review as R,
 MLX_MODELS = {
     "tiny": "mlx-community/whisper-tiny-mlx",
     "base": "mlx-community/whisper-base-mlx",
+    "base.en": "mlx-community/whisper-base.en-mlx",
     "small": "mlx-community/whisper-small-mlx",
+    "small.en": "mlx-community/whisper-small.en-mlx",
     "medium": "mlx-community/whisper-medium-mlx",
     "large-v3": "mlx-community/whisper-large-v3-mlx",
+    "large-v3-4bit": "mlx-community/whisper-large-v3-mlx-4bit",
     "large-v3-turbo": "mlx-community/whisper-large-v3-turbo",
 }
-FALLBACK_MODELS = ["large-v3-turbo", "medium", "small"]
+FALLBACK_MODELS = ["large-v3-turbo", "large-v3-4bit", "medium", "small"]
+
+
+def _ram_gb() -> float | None:
+    try:
+        out = subprocess.check_output(["sysctl", "-n", "hw.memsize"], text=True).strip()
+        return int(out) / (1 << 30)
+    except Exception:
+        return None
 
 
 def _choose_backend(requested: str) -> str:
@@ -53,7 +64,8 @@ def _choose_backend(requested: str) -> str:
 def _run_mlx(wav: Path, model: str, lang: str | None) -> tuple[list[dict], str | None]:
     import mlx_whisper
     repo = MLX_MODELS.get(model, model)
-    kwargs: dict[str, Any] = {"path_or_hf_repo": repo, "word_timestamps": True}
+    # verbose=False enables mlx-whisper's stderr tqdm progress bar without touching stdout
+    kwargs: dict[str, Any] = {"path_or_hf_repo": repo, "word_timestamps": True, "verbose": False}
     if lang and lang != "auto":
         kwargs["language"] = lang
     res = mlx_whisper.transcribe(str(wav), **kwargs)
@@ -240,7 +252,12 @@ def main(args):
                            next="reconnect drive or run scripts/relink_media.py")
 
         lang = (tcfg.get("language_per_clip") or {}).get(cid) or C.get(cfg, "brief.language")
-        lg.info("transcribing %s with %s (%s, lang=%s)", cid, backend, model, lang or "auto")
+        ram = _ram_gb()
+        if backend == "mlx-whisper" and model == "large-v3" and ram is not None and ram <= 9.0:
+            lg.warning("8 GB RAM detected: full fp16 large-v3 (~3.1 GB) may swap heavily. "
+                       "For much faster runs use: --model large-v3-turbo (or --model small / --model large-v3-4bit)")
+        lg.info("transcribing %s (%.1f min) with %s (%s, lang=%s)",
+                cid, float(c.get("duration_s") or 0) / 60.0, backend, model, lang or "auto")
         with tempfile.TemporaryDirectory(prefix="tx-") as td:
             wav = media.extract_wav(src, Path(td) / f"{cid}.wav", sr=16000)
             words, det_lang, used_model = _transcribe_with_retry(wav, backend, model, lang, lg)

@@ -9,13 +9,13 @@
     "target_minutes": null,
     "target_is_hard_limit": null,
     "language": null,
-    "speakers": null,
+    "speakers": 1,
     "has_script": null,
     "script_path": null,
     "tone_refs": []
   },
   "output": {
-    "fps": 30,
+    "fps": 25,
     "resolution": [
       1920,
       1080
@@ -125,9 +125,9 @@
     },
     "transcribe": {
       "backend": "auto",
-      "model": "large-v3",
+      "model": "large-v3-turbo",
       "word_timestamps": true,
-      "diarize": null,
+      "diarize": false,
       "num_speakers": null,
       "speaker_from": "diarization",
       "clip_speakers": {},
