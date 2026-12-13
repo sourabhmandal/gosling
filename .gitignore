@@ -8,10 +8,11 @@
 # Python / Node
 .venv/
 __pycache__/
-*.pyc
+**/__pycache__/
+*.py[cod]
+*$py.class
 .pytest_cache/
-node_modules/
-scripts/templates/hyperframes/node_modules/
+**/node_modules/
 
 # Large media & caches (originals live in 01_raw, proxies in 02_proxies, renders in 07_exports)
 01_raw/*
