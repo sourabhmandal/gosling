@@ -30,7 +30,7 @@ MLX_MODELS = {
     "large-v3": "mlx-community/whisper-large-v3-mlx",
     "large-v3-4bit": "mlx-community/whisper-large-v3-mlx-4bit",
     "large-v3-turbo": "mlx-community/whisper-large-v3-turbo",
-    "distill-large-v3": "mlx-community/whisper-distill-large-v3",
+    "distill-large-v3": "mlx-community/distil-whisper-large-v3",
 }
 FALLBACK_MODELS = ["large-v3-turbo", "distill-large-v3", "large-v3-4bit", "medium", "small"]
 
