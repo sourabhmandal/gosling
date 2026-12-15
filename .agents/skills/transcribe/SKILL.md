@@ -32,4 +32,4 @@ Generate raw immutable word-level transcripts `04_transcripts/<clip>.words.json`
    - If `diarize == "probe"`: run `uv run python scripts/diarize.py --probe --json`, report distinct speaker count to human, confirm `true`/`false`, then proceed.
    - If `diarize == true`: run `uv run python scripts/diarize.py --json`, then `uv run python scripts/merge_speakers.py --json`.
    - If `speaker_from == "clip"`: run `uv run python scripts/merge_speakers.py --json`.
-4. **Failure handling:** On model download failure, `transcribe.py` retries once and suggests a smaller model (`--model large-v3-turbo` or `medium` / `small`).
+4. **Failure handling:** On model download failure, `transcribe.py` retries once and suggests a smaller model (`--model distill-large-v3` or `medium` / `small`).

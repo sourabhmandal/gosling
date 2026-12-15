@@ -2,16 +2,16 @@
   "schema_version": 1,
   "name": "gosling",
   "brief": {
-    "video_type": null,
-    "goal": null,
-    "platform": null,
-    "audience": null,
-    "target_minutes": null,
+    "video_type": "talking_head",
+    "goal": "Developers",
+    "platform": "youtube",
+    "audience": "Developers",
+    "target_minutes": 0,
     "target_is_hard_limit": null,
-    "language": null,
+    "language": "en",
     "speakers": 1,
-    "has_script": null,
-    "script_path": null,
+    "has_script": true,
+    "script_path": "01_raw/_support/script.md",
     "tone_refs": []
   },
   "output": {
@@ -21,10 +21,10 @@
       1080
     ],
     "aspect": "16:9",
-    "fps_policy": "ask_if_mixed"
+    "fps_policy": "majority_aroll"
   },
   "preferences": {
-    "autonomy": null,
+    "autonomy": "express",
     "ask_mode": "normal",
     "remember_answers_globally": "ask",
     "max_questions_per_stage": 6,
@@ -125,7 +125,7 @@
     },
     "transcribe": {
       "backend": "auto",
-      "model": "large-v3-turbo",
+      "model": "distill-large-v3",
       "word_timestamps": true,
       "diarize": false,
       "num_speakers": null,
@@ -146,7 +146,7 @@
       "contact_sheet_cols": 6,
       "keyframes_per_scene": 1,
       "describe_shots": true,
-      "avoid": null
+      "avoid": []
     },
     "captions": {
       "max_chars_per_line": 38,
@@ -160,7 +160,7 @@
       "folder": "01_raw/b_roll"
     },
     "edit_plan": {
-      "profile": null,
+      "profile": "talking_head",
       "overrides": {},
       "remove_fillers": "ask",
       "custom_hook": null,
@@ -223,6 +223,24 @@
       "ok": true,
       "at": "20261213-195215",
       "apple_silicon": true
+    },
+    "ingest": {
+      "ok": true,
+      "skipped": false,
+      "at": "2026-12-15T21:57:17",
+      "config_hash": "0f8b0f3626f1274b",
+      "inputs_hash": "272c9287e3d07783",
+      "outputs": [
+        "02_proxies/1-3b90c3.mp4",
+        "02_proxies/2-b6b630.mp4",
+        "02_proxies/3-fbe5c2.mp4",
+        "02_proxies/a-roll-taliking-head-b9b7c3.mp4",
+        "03_analysis/manifest.json"
+      ],
+      "outputs_hash": "521075d1b258f1c9",
+      "run_id": "5d26846a2d75c6cf",
+      "upstream": {},
+      "clip_count": 4
     }
   }
 }
