@@ -68,7 +68,9 @@ def main(args):
         sr = item.source_range
         if not sr:
             continue
-        s0 = sr.start_time.to_seconds()
+        ar = getattr(ref, "available_range", None)
+        tc_offset_s = ar.start_time.to_seconds() if ar else 0.0
+        s0 = max(0.0, sr.start_time.to_seconds() - tc_offset_s)
         s1 = s0 + sr.duration.to_seconds()
         wr = _time_to_words(D.words(root, cid, prefer_clean=True), s0, s1)
         if not wr:

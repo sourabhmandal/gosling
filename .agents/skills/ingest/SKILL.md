@@ -27,5 +27,5 @@ Scan `01_raw/**` (read-only), build `03_analysis/manifest.json` and 720p CFR pro
    - **VFR clips** (phones/screen recordings) → asks whether to create CFR ProRes copies in `02_proxies/mezzanine/` (`stages.ingest.conform_vfr`).
    - **Uncertain roles** → asks human to classify (`role_overrides`).
    - **Multi-cam candidates** → asks if matching-time/duration clips are two angles of the same shoot (`stages.ingest.multicam_groups`).
-3. If the user answered `conform_vfr = true` or updated roles/multicam, re-run `uv run python scripts/ingest.py --json` so mezzanine conforms and updated manifest roles are written.
+3. If `output.fps_policy` was set to `majority_aroll`, `conform_vfr = true`, or roles/multicam were updated during preflight, re-run `uv run python scripts/ingest.py --json` so `output.fps`, mezzanine conforms, and updated manifest roles are resolved before downstream stages.
 4. **Failure handling:** If `01_raw/` is an unmounted external drive, pause and instruct the user to reconnect the drive and retry.

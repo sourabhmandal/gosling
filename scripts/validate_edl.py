@@ -16,10 +16,19 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from lib import cli, config as C, data as D, io_atomic, review as R, schemas, stage as S, timecode as TC
 
 
+def _max_frames(clip_info: dict, fps) -> int:
+    """Clip length in timeline-rate frames (uses nb_frames only when clip fps matches timeline fps)."""
+    dur_clip = float(clip_info.get("duration_s") or 0.0)
+    clip_fps = clip_info.get("fps_float")
+    if clip_info.get("nb_frames") and clip_fps and abs(float(clip_fps) - float(fps)) < 0.05:
+        return int(clip_info["nb_frames"])
+    return max(1, TC.s2f(dur_clip, fps))
+
+
 def _snap_cut(cut: schemas.Cut, clip_info: dict, words: list[dict] | None, scenes: list[dict] | None,
               fps, handle_f: int, errors: list[str], warnings: list[str], idx: int) -> dict | None:
     dur_clip = float(clip_info.get("duration_s") or 0.0)
-    max_f = int(clip_info.get("nb_frames") or TC.s2f(dur_clip, fps))
+    max_f = _max_frames(clip_info, fps)
     handle_s = TC.f2s(handle_f, fps)
 
     if cut.in_word is not None and cut.out_word is not None:
@@ -188,7 +197,7 @@ def main(args):
         if t is None:
             continue
         binfo = clips_map[b.clip]
-        max_bf = int(binfo.get("nb_frames") or TC.s2f(binfo.get("duration_s", 0), fps))
+        max_bf = _max_frames(binfo, fps)
         src_in_s = b.src_in_s or 0.0
         if b.scene is not None:
             scs = get_scenes(b.clip) or []

@@ -37,16 +37,30 @@ def _tr(start_f: int, dur_f: int, rate: float) -> TimeRange:
     return TimeRange(_rt(start_f, rate), _rt(dur_f, rate))
 
 
-def _ext_ref(path: Path, avail_frames: int, rate: float) -> otio.schema.ExternalReference:
+def _ext_ref(path: Path, avail_frames: int, rate: float, start_f: int = 0) -> otio.schema.ExternalReference:
     resolved = path.resolve()
     # DaVinci Resolve's OTIO importer expects plain POSIX paths (not percent-encoded file:// URIs)
     # when directories or filenames contain spaces.
     ref = otio.schema.ExternalReference(
         target_url=str(resolved),
-        available_range=_tr(0, max(1, avail_frames), rate),
+        available_range=_tr(start_f, max(1, avail_frames), rate),
     )
     ref.name = resolved.name
     return ref
+
+
+def _tc_start_f(ci: dict, path: Path, rate: float) -> int:
+    """Return embedded source start timecode in timeline-rate frames (0 if none or mezzanine)."""
+    tc_str = ci.get("timecode")
+    if not tc_str:
+        return 0
+    orig = ci.get("path")
+    if orig and path.resolve() != Path(orig).resolve():
+        return 0
+    try:
+        return int(round(otio.opentime.from_timecode(str(tc_str), rate).value))
+    except Exception:
+        return 0
 
 
 def _write_markers_edl(markers: list[dict], fps, start_hours: int, title: str, dst: Path) -> None:
@@ -218,6 +232,7 @@ def main(args):
     tl = otio.schema.Timeline(
         name=tl_name,
         global_start_time=_rt(round(3600 * rate * start_h), rate),
+        metadata={"Resolve_OTIO": {"Resolve OTIO Meta Version": "1.0"}},
     )
     TK = otio.schema.TrackKind
     v1 = otio.schema.Track(name="V1 A-roll", kind=TK.Video)
@@ -226,23 +241,41 @@ def main(args):
     a1 = otio.schema.Track(name="A1 Dialogue", kind=TK.Audio)
     a2 = otio.schema.Track(name="A2 Music", kind=TK.Audio)
 
+    def clip_start_f(cid: str) -> int:
+        ci = clips_map[cid]
+        p = D.media_path(root, ci, cfg, for_timeline=True)
+        return _tc_start_f(ci, p, rate)
+
     def clip_ref(cid: str) -> otio.schema.ExternalReference:
         ci = clips_map[cid]
         p = D.media_path(root, ci, cfg, for_timeline=True)
-        avail = int(ci.get("nb_frames") or TC.s2f(ci.get("duration_s", 1), fps))
-        return _ext_ref(p, avail, rate)
+        clip_fps = ci.get("fps_float")
+        if ci.get("nb_frames") and clip_fps and abs(float(clip_fps) - rate) < 0.05:
+            avail = int(ci["nb_frames"])
+        else:
+            avail = TC.s2f(ci.get("duration_s", 1), fps)
+        return _ext_ref(p, avail, rate, start_f=_tc_start_f(ci, p, rate))
 
-    # V1 + A1 (A-roll video + untouched dialogue audio)
+    # V1 + A1 (A-roll video + untouched dialogue audio, linked per segment via Resolve_OTIO Link Group ID)
+    link_group_id = 0
     for c in edl_res.get("cuts", []):
         vid_cid = c.get("angle") or c["clip"]
         aud_cid = c["clip"]
         base_name = f"{vid_cid} {c['id']}"
-        meta = {"gosling": {"id": c["id"], "role": c.get("role"), "note": c.get("note", ""), "text": c.get("text", "")[:120]}}
-        sr = _tr(c["src_in_f"], c["dur_f"], rate)
-        v1.append(otio.schema.Clip(name=base_name, media_reference=clip_ref(vid_cid), source_range=sr, metadata=meta))
-        if clips_map[aud_cid].get("has_audio"):
+        has_audio = bool(clips_map[aud_cid].get("has_audio"))
+        gosling_meta = {"id": c["id"], "role": c.get("role"), "note": c.get("note", ""), "text": c.get("text", "")[:120]}
+        v_meta: dict[str, Any] = {"gosling": dict(gosling_meta)}
+        a_meta: dict[str, Any] = {"gosling": dict(gosling_meta)}
+        if has_audio:
+            link_group_id += 1
+            v_meta["Resolve_OTIO"] = {"Link Group ID": link_group_id}
+            a_meta["Resolve_OTIO"] = {"Link Group ID": link_group_id}
+        v_sr = _tr(clip_start_f(vid_cid) + c["src_in_f"], c["dur_f"], rate)
+        v1.append(otio.schema.Clip(name=base_name, media_reference=clip_ref(vid_cid), source_range=v_sr, metadata=v_meta))
+        if has_audio:
             # Distinct clip name avoids FCP7/Resolve merging audio into empty stub
-            a1.append(otio.schema.Clip(name=f"{base_name} (A)", media_reference=clip_ref(aud_cid), source_range=sr, metadata=meta))
+            a_sr = _tr(clip_start_f(aud_cid) + c["src_in_f"], c["dur_f"], rate)
+            a1.append(otio.schema.Clip(name=f"{base_name} (A)", media_reference=clip_ref(aud_cid), source_range=a_sr, metadata=a_meta))
         else:
             a1.append(otio.schema.Gap(source_range=_tr(0, c["dur_f"], rate)))
 
@@ -254,7 +287,7 @@ def main(args):
         v2.append(otio.schema.Clip(
             name=f"{b['clip']} {b['id']}",
             media_reference=clip_ref(b["clip"]),
-            source_range=_tr(b["src_in_f"], b["dur_f"], rate),
+            source_range=_tr(clip_start_f(b["clip"]) + b["src_in_f"], b["dur_f"], rate),
             metadata={"gosling": {"id": b["id"], "reason": b.get("reason", "")}},
         ))
         cursor = b["tl_start_f"] + b["dur_f"]
@@ -286,7 +319,7 @@ def main(args):
         a2.append(otio.schema.Clip(
             name=f"{mu['clip']} {mu['id']} (M)",
             media_reference=clip_ref(mu["clip"]),
-            source_range=_tr(mu["src_in_f"], mu["dur_f"], rate),
+            source_range=_tr(clip_start_f(mu["clip"]) + mu["src_in_f"], mu["dur_f"], rate),
         ))
         m_cursor = mu["tl_start_f"] + mu["dur_f"]
 

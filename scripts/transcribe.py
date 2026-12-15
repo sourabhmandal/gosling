@@ -30,9 +30,9 @@ MLX_MODELS = {
     "large-v3": "mlx-community/whisper-large-v3-mlx",
     "large-v3-4bit": "mlx-community/whisper-large-v3-mlx-4bit",
     "large-v3-turbo": "mlx-community/whisper-large-v3-turbo",
-    "distill-large-v3": "mlx-community/distil-whisper-large-v3",
+    "distil-large-v3": "mlx-community/distil-whisper-large-v3",
 }
-FALLBACK_MODELS = ["large-v3-turbo", "distill-large-v3", "large-v3-4bit", "medium", "small"]
+FALLBACK_MODELS = ["large-v3-turbo", "distil-large-v3", "large-v3-4bit", "medium", "small"]
 
 
 def _ram_gb() -> float | None:
@@ -256,7 +256,7 @@ def main(args):
         ram = _ram_gb()
         if backend == "mlx-whisper" and model == "large-v3" and ram is not None and ram <= 9.0:
             lg.warning("8 GB RAM detected: full fp16 large-v3 (~3.1 GB) may swap heavily. "
-                       "For much faster runs use: --model distill-large-v3 (or --model small / --model large-v3-4bit)")
+                       "For much faster runs use: --model distil-large-v3 (or --model large-v3-turbo / --model small / --model large-v3-4bit)")
         lg.info("transcribing %s (%.1f min) with %s (%s, lang=%s)",
                 cid, float(c.get("duration_s") or 0) / 60.0, backend, model, lang or "auto")
         with tempfile.TemporaryDirectory(prefix="tx-") as td:

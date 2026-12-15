@@ -29,6 +29,7 @@ Author `05_edl/edl.json` strictly in **clip IDs and word indexes** (or scene ind
 4. **Map-reduce edit:**
    - **Map:** Read each chunk (`transcript_view.py <clip> --chunk N`). For long videos (>3 chunks), spawn parallel `self` subagents per chunk to draft kept word ranges, cut notes, and doubts.
    - **Reduce (global pass):** Assemble `05_edl/edl.json` (hook, ordered cuts, chapters, B-roll, markers, music). Respect `stages.edit_plan.selected_clips` if set and preserve any `"locked": true` cuts.
+   - **Simultaneous A-roll + screen recordings:** If `screen` clips were recorded during the same shoot as `a_roll` (overlapping spoken dialogue), NEVER duplicate speech by sequencing them back-to-back. Keep the A-roll clip as the V1/A1 dialogue spine and overlay synchronized clean screen segments as V2 `broll`, strictly excluding any `sensitive: true` or `usability: "bad"` scenes from `03_analysis/<clip>.notes.json`.
    - **Doubts:** For every ambiguous take, suspected real-word filler, tight cut, or subjective hook choice, run `scripts/review.py add ...` and attach `"review": "<id>"` on the EDL entry.
 5. **Validate:** Run `uv run python scripts/validate_edl.py --fix --json`. Never edit the validator; fix `05_edl/edl.json` until exit code 0. Previous EDLs are automatically backed up to `05_edl/history/`.
 6. **Checkpoint:** Present a concise summary: cut count, total duration vs `brief.target_minutes`, hook choice, chapter list, and pending doubt count.

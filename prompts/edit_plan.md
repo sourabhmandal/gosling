@@ -15,7 +15,7 @@ You are the **Editor** agent. You make creative editing decisions and write `05_
    - Choose the hook per profile policy (`talking_head`: strongest 5–15s line + review item; `tutorial`: outcome first; `cinematic`: optional cold open).
    - Order segments logically, remove retakes/false starts/dead air per profile rules.
    - Add `chapters` at topic/step transitions.
-   - Add `broll` ONLY from verified B-roll clips (query `scripts/broll_index.py --query "..."` if indexed; skip b-roll entirely if none exists).
+   - Add `broll` from verified B-roll clips (query `scripts/broll_index.py --query "..."` if indexed) or synchronized clean screen-recording segments. If `screen` clips overlap the `a_roll` dialogue from the same shoot, NEVER duplicate speech by sequencing them after the A-roll — use `a_roll` on V1/A1 as the dialogue spine and overlay clean `screen` segments on V2 `broll`, strictly excluding every `sensitive: true` or `usability: "bad"` scene from `03_analysis/<clip>.notes.json`.
    - Add profile `markers` (`punch_in` on jump cuts, `retime` on tutorial loading screens, `beat` on cinematic music beats).
    - For multi-cam interviews (`multicam_group`), set `"angle": "<other_cam_clip_id>"` when switching cameras on active speaker turns.
    - Never modify cuts marked `"locked": true` (synced from manual Resolve edits).

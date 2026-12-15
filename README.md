@@ -143,7 +143,7 @@ uv run python scripts/preflight.py transcribe --json
 uv run python scripts/config_set.py --answer diarize_needed 0
 uv run python scripts/transcribe.py
 ```
-- Uses `mlx-whisper` by default on Apple Silicon (`--backend faster-whisper` or `--model distill-large-v3` to override).
+- Uses `mlx-whisper` by default on Apple Silicon (`--backend faster-whisper` or `--model distil-large-v3` to override).
 - If 2+ people share one mic (`diarize: true` or `"probe"`), set `export HF_TOKEN=...`, install `uv sync --extra diarize`, then run `scripts/diarize.py` and `scripts/merge_speakers.py`.
 
 ### Step 3 — Analyze (`→ 03_analysis/<clip>.{scenes,silence,sheet_NN,notes}.json`)

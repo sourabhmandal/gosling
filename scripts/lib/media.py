@@ -46,12 +46,13 @@ def probe_summary(path: str | Path) -> dict[str, Any]:
     v = next((s for s in streams if s.get("codec_type") == "video"
               and not s.get("disposition", {}).get("attached_pic")), None)
     a = next((s for s in streams if s.get("codec_type") == "audio"), None)
+    tc_stream = next(((s.get("tags") or {}).get("timecode") for s in streams if (s.get("tags") or {}).get("timecode")), None)
     out: dict[str, Any] = {
         "duration_s": float(fmt.get("duration") or (v or a or {}).get("duration") or 0),
         "has_video": v is not None, "has_audio": a is not None,
         "audio_channels": int(a.get("channels", 0)) if a else 0,
         "creation_time": (fmt.get("tags") or {}).get("creation_time"),
-        "timecode": (fmt.get("tags") or {}).get("timecode"),
+        "timecode": (fmt.get("tags") or {}).get("timecode") or tc_stream,
         "format_name": fmt.get("format_name"),
     }
     if v:
@@ -96,7 +97,7 @@ def extract_wav(src: str | Path, dst: str | Path, sr: int = 16000, start: float 
 
 def frame_at(src: str | Path, t: float, dst: str | Path, height: int = 180) -> Path:
     run(["ffmpeg", "-nostdin", "-y", "-v", "error", "-ss", f"{max(0.0, t):.3f}", "-i", str(src),
-         "-frames:v", "1", "-vf", f"scale=-2:{height}", "-q:v", "4", str(dst)])
+         "-frames:v", "1", "-vf", f"scale=-2:{height}", "-strict", "unofficial", "-q:v", "4", str(dst)])
     return Path(dst)
 
 
